@@ -1,6 +1,6 @@
 """Daily entry point (after US close). Plumbing only for now: marks the portfolio to market, applies
 exits, and calls strategy.scan() for new entries once the strategy is approved."""
-import os, sys, json, html, urllib.request, urllib.parse
+import os, sys, json, html, datetime as dt, urllib.request, urllib.parse
 import data, ledger, journal
 try: import strategy
 except ImportError: strategy=None
@@ -53,6 +53,9 @@ def compose(today,sm,notes,journal_url):
         if items:
             out.append(f"<b>{title}</b>")
             out+= [block(n,sm["equity"]) for n in items]
+    if dt.date.fromisoformat(today).weekday()==4:
+        wr=sm.get("win_rate")
+        out.append("<b>Weekly scorecard</b>\n"+f"Return: {sm['ret']*100:+.2f}% vs SPY {sm['spy']*100:+.2f}%\nClosed trades: {sm['closed']}\nWin rate: {'n/a yet' if wr is None else format(wr*100,'.0f')+'%'}\nWorst drawdown: {sm['max_dd']*100:.1f}%")
     if not notes: out.append("No new trades today.")
     out.append(f'<a href="{journal_url}">Full journal</a>')
     return "\n\n".join(out)
