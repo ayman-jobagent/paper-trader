@@ -1,0 +1,40 @@
+{
+ "cash": 100000.0,
+ "positions": {},
+ "trades": [],
+ "equity": [
+  {
+   "d": "2026-12-07",
+   "eq": 100000.0
+  }
+ ],
+ "bench": [
+  {
+   "d": "2026-12-07",
+   "c": 721.19
+  }
+ ],
+ "start_date": "2026-12-07",
+ "last_run": "2026-12-07",
+ "pending": [
+  {
+   "side": "BUY",
+   "sym": "WST",
+   "reason": "pullback in an uptrend: RSI 25, above the 200-day average, still near the 50-day, 3-month return +11% (+16% vs SPY). revenue growth +2% (last fiscal year), net margin 17%, P/E 53, P/S 9.0, debt/equity 0.07. (rules only, no news review)",
+   "queued": "2026-12-07"
+  },
+  {
+   "side": "BUY",
+   "sym": "ACGL",
+   "reason": "pullback in an uptrend: RSI 29, above the 200-day average, still near the 50-day, 3-month return +10% (+16% vs SPY). revenue growth +14% (last fiscal year), net margin 22%, P/E 8, P/S 1.7. (rules only, no news review)",
+   "queued": "2026-12-07"
+  },
+  {
+   "side": "BUY",
+   "sym": "MDT",
+   "reason": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +2% (+8% vs SPY). revenue growth +8% (last fiscal year), net margin 13%, P/E 24, P/S 3.2, debt/equity 0.47. (rules only, no news review)",
+   "queued": "2026-12-07"
+  }
+ ],
+ "bench0": 721.1900024414062
+}
