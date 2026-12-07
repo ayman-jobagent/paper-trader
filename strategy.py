@@ -57,10 +57,10 @@ def step(s,px,spy,today):
             if len(s["positions"])>=MAX_POS or o["sym"] in s["positions"]: continue
             eq=ledger.equity(s,last)
             if ledger.buy(s,o["sym"],op,min(eq*POS_PCT,s["cash"]),today,o["reason"],STOP_PCT):
-                notes.append(f"BUY {o['sym']} @ {op:.2f}: {o['reason']}")
+                notes.append(dict(kind="BUY",sym=o["sym"],px=op,why=o.get("setup",""),thesis=o.get("thesis",""),fund=o.get("fund",""),stop=s["positions"][o["sym"]]["stop"] if o["sym"] in s["positions"] else None))
         else:
             pl=ledger.sell(s,o["sym"],op,today,o["reason"])
-            if pl is not None: notes.append(f"SELL {o['sym']} @ {op:.2f} ({o['reason']}) P/L ${pl:,.0f}")
+            if pl is not None: notes.append(dict(kind="SELL",sym=o["sym"],px=op,why=o["reason"],pl=pl))
     # 2. stops on today's bar, then trend exits for tomorrow
     for sym,p in list(s["positions"].items()):
         b=px.get(sym)
@@ -69,7 +69,7 @@ def step(s,px,spy,today):
         if bar["l"]<=p["stop"]:
             fill=min(bar["o"],p["stop"])
             pl=ledger.sell(s,sym,fill,today,"stop hit (trailing 10% from the high, initial 8%)")
-            notes.append(f"STOP {sym} @ {fill:.2f} P/L ${pl:,.0f}")
+            notes.append(dict(kind="STOP",sym=sym,px=fill,why="stop hit",pl=pl))
         else:
             c=[x["c"] for x in b]
             if len(c)>=50 and c[-1]<sma(c,50)*0.98: s["pending"].append(dict(side="SELL",sym=sym,reason="closed more than 2% under the 50-day average, trend broken"))
@@ -86,7 +86,7 @@ def step(s,px,spy,today):
     for sym,g in short:
         f=research.fundamentals(sym,g["px"])
         if not quality_ok(f): continue
-        pack.append(dict(sym=sym,setup=g["setup"],fund=fmt(f),news=research.news(sym,4)))
+        pack.append(dict(sym=sym,setup=g["setup"],fund=fmt(f),px=g["px"],news=research.news(sym,4)))
         if len(pack)>=6: break
     if not pack: return notes
     n_pick=min(slots,MAX_NEW)
@@ -99,11 +99,11 @@ def step(s,px,spy,today):
         for pk in out["picks"][:n_pick]:
             p=valid.get(pk.get("sym"))
             if p and pk.get("thesis"):
-                s["pending"].append(dict(side="BUY",sym=p["sym"],reason=f"{p['setup']}. {p['fund']}. "+pk["thesis"]))
+                s["pending"].append(dict(side="BUY",sym=p["sym"],reason=f"{p['setup']}. {p['fund']}. "+pk["thesis"],setup=p["setup"],fund=p["fund"],thesis=pk["thesis"],px=p["px"]))
     else:   # no LLM: rules only, say so
         for p in pack[:n_pick]:
-            s["pending"].append(dict(side="BUY",sym=p["sym"],reason=f"{p['setup']}. {p['fund']}. (rules only, no news review)"))
+            s["pending"].append(dict(side="BUY",sym=p["sym"],reason=f"{p['setup']}. {p['fund']}. (rules only, no news review)",setup=p["setup"],fund=p["fund"],thesis="",px=p["px"]))
     for o in s["pending"]:
         if o["side"]=="BUY" and "queued" not in o:
-            o["queued"]=today; notes.append(f"QUEUED BUY {o['sym']} for tomorrow's open: {o['reason'][:220]}")
+            o["queued"]=today; notes.append(dict(kind="QUEUE",sym=o["sym"],px=o.get("px"),why=o.get("setup",""),thesis=o.get("thesis",""),fund=o.get("fund","")))
     return notes
