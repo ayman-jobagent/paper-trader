@@ -1,27 +1,51 @@
 {
- "cash": 100000.0,
- "positions": {},
- "trades": [],
+ "cash": 80007.63247853088,
+ "positions": {
+  "KO": {
+   "shares": 207,
+   "entry": 96.5814856109619,
+   "entry_date": "2026-12-08",
+   "entry_ts": 1796748900,
+   "stop": 95.66000366210938,
+   "target": 98.42444950866697,
+   "high": 96.5814856109619,
+   "reason": "Opening-range breakout: close 96.49 above the 30-minute high 96.29, above VWAP 96.46, volume 5.3x the day's average, SPY above its VWAP. Stop at the range low 95.66, target 2R, flat by 15:50 ET"
+  }
+ },
+ "trades": [
+  {
+   "date": "2026-12-08",
+   "time": "11:55",
+   "side": "BUY",
+   "sym": "KO",
+   "shares": 207,
+   "price": 96.58,
+   "reason": "Opening-range breakout: close 96.49 above the 30-minute high 96.29, above VWAP 96.46, volume 5.3x the day's average, SPY above its VWAP. Stop at the range low 95.66, target 2R, flat by 15:50 ET"
+  }
+ ],
  "equity": [
   {
    "d": "2026-12-08",
-   "eq": 100000.0
+   "eq": 99974.85
   }
  ],
  "bench": [
   {
    "d": "2026-12-08",
-   "c": 719.98
+   "c": 721.96
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-08T16:04",
+ "last_run": "2026-12-08T17:16",
  "pending": [],
- "last_bar": 1796745300,
+ "last_bar": 1796749500,
  "day": "2026-12-08",
  "day_start_eq": 100000.0,
- "entries_today": 0,
- "traded_today": [],
+ "entries_today": 1,
+ "traded_today": [
+  "KO",
+  "REGN"
+ ],
  "halted": false,
  "label": "delayed free data",
  "bench0": 722.7899780273438
