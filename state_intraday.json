@@ -1,5 +1,5 @@
 {
- "cash": 20206.571303939825,
+ "cash": 300.7354180908296,
  "positions": {
   "KO": {
    "shares": 207,
@@ -40,6 +40,16 @@
    "target": 208.7604424285888,
    "high": 203.8136106109619,
    "reason": "Opening-range breakout: close 203.54 above the 30-minute high 202.90, above VWAP 203.11, volume 27.8x the day's average, SPY above its VWAP. Stop at the range low 201.34, target 2R, flat by 15:50 ET"
+  },
+  "PM": {
+   "shares": 105,
+   "entry": 189.57938938903806,
+   "entry_date": "2026-12-08",
+   "entry_ts": 1796758500,
+   "stop": 187.4199981689453,
+   "target": 193.89817182922354,
+   "high": 189.57938938903806,
+   "reason": "Opening-range breakout: close 189.39 above the 30-minute high 189.34, above VWAP 188.77, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 187.42, target 2R, flat by 15:50 ET"
   }
  },
  "trades": [
@@ -78,27 +88,36 @@
    "shares": 98,
    "price": 203.81,
    "reason": "Opening-range breakout: close 203.54 above the 30-minute high 202.90, above VWAP 203.11, volume 27.8x the day's average, SPY above its VWAP. Stop at the range low 201.34, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-08",
+   "time": "14:35",
+   "side": "BUY",
+   "sym": "PM",
+   "shares": 105,
+   "price": 189.58,
+   "reason": "Opening-range breakout: close 189.39 above the 30-minute high 189.34, above VWAP 188.77, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 187.42, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
   {
    "d": "2026-12-08",
-   "eq": 100118.38
+   "eq": 99975.95
   }
  ],
  "bench": [
   {
    "d": "2026-12-08",
-   "c": 724.75
+   "c": 724.87
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-08T19:27",
+ "last_run": "2026-12-08T20:27",
  "pending": [],
- "last_bar": 1796757300,
+ "last_bar": 1796760900,
  "day": "2026-12-08",
  "day_start_eq": 100000.0,
- "entries_today": 4,
+ "entries_today": 5,
  "traded_today": [
   "KO",
   "REGN",
@@ -107,7 +126,8 @@
   "ABT",
   "LMT",
   "MDT",
-  "RTX"
+  "RTX",
+  "PM"
  ],
  "halted": false,
  "label": "delayed free data",
