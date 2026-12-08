@@ -1,0 +1,31 @@
+name: intraday
+on:
+  schedule:
+    - cron: "*/10 14-21 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: intraday
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python intraday.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - run: |
+          git config user.name "paper-trader"; git config user.email "paper-trader@users.noreply.github.com"
+          for i in 1 2 3; do
+            git add state_intraday.json 2>/dev/null; git diff --cached --quiet && break
+            git commit -qm "intraday state" && git pull --rebase -q && git push -q && break
+            sleep 5
+          done
+          python -c "import journal; journal.main()"
+          git add docs; git diff --cached --quiet || (git commit -qm "journal" && git pull --rebase -q && git push -q)
