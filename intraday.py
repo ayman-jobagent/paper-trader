@@ -16,6 +16,7 @@ import os, sys, json, time, html, datetime as dt, urllib.request, urllib.parse
 from zoneinfo import ZoneInfo
 import data
 NY=ZoneInfo("America/New_York")
+ENTRY_RULE=None   # test hook: backtests swap in a random rule to measure the edge
 FILE=os.environ.get("INTRADAY_FILE","state_intraday.json")
 DRY=bool(os.environ.get("DRYRUN"))
 START=100000.0; SLIP=0.001; RISK_PCT=0.005; MAX_NOTIONAL=0.20; MAX_OPEN=5; MAX_ENTRIES=8
@@ -41,6 +42,16 @@ def bars5(sym):
         return out
     except Exception: return None
 
+def half_day(day):
+    """US equity half days (close 13:00 ET): day after Thanksgiving, Dec 24 (weekday), Jul 3 (weekday)."""
+    d=dt.date.fromisoformat(day)
+    if d.month==11 and d.weekday()==4 and 23<=d.day<=29: return True
+    if d.month==12 and d.day==24 and d.weekday()<5: return True
+    if d.month==7 and d.day==3 and d.weekday()<5: return True
+    return False
+def sess(day):
+    """(last entry bar start, flat bar start, final bar start) in ET"""
+    return ((12,25),(12,50),(12,55)) if half_day(day) else (LAST_ENTRY,FLAT,(15,55))
 def hm(ts): d=dt.datetime.fromtimestamp(ts,NY); return (d.hour,d.minute)
 def dkey(ts): return dt.datetime.fromtimestamp(ts,NY).strftime("%Y-%m-%d")
 
@@ -49,7 +60,7 @@ def fetch(now_ts):
     syms=["SPY"]+UNIVERSE; out={}
     with cf.ThreadPoolExecutor(8) as ex:
         for s,b in zip(syms,ex.map(bars5,syms)):
-            if b: out[s]=[x for x in b if x["ts"]+300<=now_ts]      # complete bars only
+            if b: out[s]=[x for x in b if x["ts"]+300+180<=now_ts]      # complete bars only, plus 3 min for Yahoo to finalise the bar
     return out
 
 def equity(s,last):
@@ -57,15 +68,16 @@ def equity(s,last):
 
 def fill_buy(s,sym,bar,sig,day,notes):
     px=bar["o"]*(1+SLIP); stop=sig["stop"]; risk=px-stop
-    if risk<=0 or risk/px>MAX_STOP_PCT: return
+    if risk<=0 or risk/px>MAX_STOP_PCT: return False
     eq=equity(s,{})
     sh=int(min(eq*RISK_PCT/risk, eq*MAX_NOTIONAL/px, s["cash"]/px))
-    if sh<1 or len(s["positions"])>=MAX_OPEN: return
+    if sh<1 or len(s["positions"])>=MAX_OPEN: return False
     s["cash"]-=sh*px
     p=dict(shares=sh,entry=px,entry_date=day,entry_ts=bar["ts"],stop=stop,target=px+TARGET_R*risk,high=px,reason=sig["reason"])
     s["positions"][sym]=p
     s["trades"].append(dict(date=day,time=dt.datetime.fromtimestamp(bar["ts"],NY).strftime("%H:%M"),side="BUY",sym=sym,shares=sh,price=round(px,2),reason=sig["reason"]))
     notes.append(dict(kind="BUY",sym=sym,px=px,shares=sh,stop=stop,target=p["target"],why=sig["reason"]))
+    return True
 
 def fill_sell(s,sym,price,bar,day,why,notes):
     p=s["positions"].pop(sym); px=price*(1-SLIP); pr=p["shares"]*px; s["cash"]+=pr; pl=pr-p["shares"]*p["entry"]
@@ -131,6 +143,7 @@ def process_day(s,day,px,notes,done):
     skip_until=s["last_bar"] if s["day"]==day else 0
     if s["day"]!=day:
         s.update(day=day,day_start_eq=equity(s,{}),entries_today=0,traded_today=[],halted=False,pending=[])
+    LASTE,FLATT,FINAL=sess(day)
     act={b["ts"] for b in px["SPY"] if dkey(b["ts"])==day and b["ts"]>skip_until}
     if not act: return
     spy_d=[b for b in px["SPY"] if dkey(b["ts"])==day]
@@ -142,13 +155,14 @@ def process_day(s,day,px,notes,done):
         if live:
             for o in list(s["pending"]):
                 b=byday.get(o["sym"],{}).get(t)
-                if b and h<FLAT: fill_buy(s,o["sym"],b,o,day,notes)
+                if b and h<FLATT:
+                    if not fill_buy(s,o["sym"],b,o,day,notes): s["entries_today"]=max(0,s["entries_today"]-1)
             s["pending"]=[]
             for sym in list(s["positions"]):
                 b=byday.get(sym,{}).get(t)
                 if not b: continue
                 p=s["positions"][sym]
-                if h>=FLAT: fill_sell(s,sym,b["o"],b,day,"Flat before the close (no overnight risk in this book)",notes); continue
+                if h>=FLATT: fill_sell(s,sym,b["o"],b,day,"Flat before the close (no overnight risk in this book)",notes); continue
                 if b["l"]<=p["stop"]: fill_sell(s,sym,min(b["o"],p["stop"]),b,day,f"Stopped out at the opening-range low ({p['stop']:.2f})",notes)
                 elif b["h"]>=p["target"]: fill_sell(s,sym,max(b["o"],p["target"]),b,day,f"Hit the 2R target ({p['target']:.2f})",notes)
         for sym in px:
@@ -159,7 +173,7 @@ def process_day(s,day,px,notes,done):
         if not live: continue
         eq=equity(s,last)
         if eq<=s["day_start_eq"]*(1-DAY_LOSS_HALT): s["halted"]=True
-        if OR_END<=h<=LAST_ENTRY and not s["halted"] and s["entries_today"]<MAX_ENTRIES:
+        if OR_END<=h<=LASTE and not s["halted"] and s["entries_today"]<MAX_ENTRIES:
             sp=cum["SPY"]
             if sp["v"]>0 and sb["c"]>sp["pv"]/sp["v"]:
                 cands=[]
@@ -168,7 +182,8 @@ def process_day(s,day,px,notes,done):
                     if not b or not c or c["orh"] is None or c["v"]<=0: continue
                     if sym in s["positions"] or sym in s["traded_today"]: continue
                     orh,orl=c["orh"],c["orl"]; rng=(orh-orl)/b["c"]; vwap=c["pv"]/c["v"]; avgv=c["v"]/c["n"]; vr=b["v"]/avgv if avgv else 0
-                    if b["c"]>orh and b["c"]<=orh*1.012 and b["c"]>vwap and vr>=1.5 and 0.003<=rng<=0.025:
+                    ok=(ENTRY_RULE(b,orh,orl,vr,vwap,rng) if ENTRY_RULE else (b["c"]>orh and b["c"]<=orh*1.012 and b["c"]>vwap and vr>=1.5 and 0.003<=rng<=0.025))
+                    if ok:
                         why=(f"Opening-range breakout: close {b['c']:.2f} above the 30-minute high {orh:.2f}, above VWAP {vwap:.2f}, "
                              f"volume {vr:.1f}x the day's average, SPY above its VWAP. Stop at the range low {orl:.2f}, target 2R, flat by 15:50 ET")
                         cands.append((vr,dict(sym=sym,stop=orl,reason=why)))
@@ -177,7 +192,11 @@ def process_day(s,day,px,notes,done):
                     if s["entries_today"]>=MAX_ENTRIES or len(s["positions"])+len(s["pending"])>=MAX_OPEN: break
                     s["pending"].append(sig); s["traded_today"].append(sig["sym"]); s["entries_today"]+=1
         s["last_bar"]=t
-        if h>=(15,55) and s.get("closed")!=day:
+        if h>=FINAL and s.get("closed")!=day:
+            # safety net: anything still open (missing flat bar) is closed at its last price
+            for sym in list(s["positions"]):
+                lb=[b for b in px[sym] if dkey(b["ts"])==day]
+                if lb: fill_sell(s,sym,lb[-1]["c"],lb[-1],day,"Flat at the last bar of the session (safety net)",notes)
             s["closed"]=day; done(day,last,spy_d)
 
 if __name__=="__main__": main()
