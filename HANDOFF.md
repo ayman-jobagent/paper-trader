@@ -18,6 +18,7 @@ Written Dec 8 2026 by the first task agent (expired 6:43 PM Dubai). Owner: Ayman
 ## Schedules
 - .github/workflows/trade.yml: cron "45 21 * * 1-5" (UTC), after the US close. GitHub cron is unreliable; on Dec 7 it ran about 1 h late (22:40 UTC) and still succeeded. Watch drift, and make sure the run fills the queued orders correctly even when late.
 - .github/workflows/resend.yml: manual resend of the picks and a how-it-works message.
+- .github/workflows/intraday.yml: intraday book, every 10 min during US market hours (see Intraday book).
 
 ## Secrets
 - Repo secrets (names only): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. LLM_API_KEY is NOT set. Without it the picks say "rules only, no news review".
@@ -25,8 +26,19 @@ Written Dec 8 2026 by the first task agent (expired 6:43 PM Dubai). Owner: Ayman
 - Groq console (console.groq.com/keys): the Groq key "job-chat bot 2" is used by the job-chat repo, KEEP it. Unused keys to delete: "paper-trader", "paper-trader-2" and "ptr3". The console hangs on config-h; use config-c (signed in to Groq).
 - Nothing secret is in the repo or in memory.
 
+## Intraday book (built Dec 8, v1, rules only)
+Files: intraday.py, .github/workflows/intraday.yml, state_intraday.json (created on the first live run). The journal (journal.py BOOKS list) already shows it as "Intraday book (delayed free data, indicative only)".
+- Strategy: long-only opening-range breakout on 90 liquid large caps (first 90 of data.FALLBACK) plus SPY as the market filter. OR = first 30 min (09:30-10:00 ET). Entry signal at a bar close 10:00-15:25 ET: close above OR high (but within 1.2%), above day VWAP, bar volume >= 1.5x the day's average bar, OR range 0.3-2.5% of price, SPY above its own VWAP. Fill at the NEXT bar open +0.1% slippage. Stop = OR low (skip if >1.5% away). Target 2R (stop checked first within a bar). All positions are closed at the 15:50 ET bar open. Risk 0.5% of equity per trade, notional cap 20%, max 5 open, max 8 entries a day, one entry per symbol per day, no new entries once the day is down 1.5%. $100k paper cash, no shorting.
+- Data: Yahoo 5-minute bars (range=5d), complete bars only. Each run replays all complete bars after state["last_bar"], so late or skipped cron runs catch up. A fresh state starts with today only (set REPLAY=1 to replay 5 days, DRYRUN=1 to avoid writes/Telegram, INTRADAY_FILE=path to use a scratch state).
+- Schedule: cron "*/10 14-21 * * 1-5" UTC (valid for US standard time, 09:30-16:00 ET = 14:30-21:00 UTC). When US daylight time starts (second Sunday of March) change it to 13-20. GitHub cron is unreliable; expect gaps, which the catch-up logic handles. A run after 21:00 UTC is needed to record the day's close.
+- Telegram: one message per run that has trades (bold header, one block per buy/close), and an "Intraday close" summary once per day. Journal rebuild runs at the end of each workflow and is committed.
+- Dry-run replay on real bars Dec 1-7 (paper, not live): 11 entries across 3 trading days, 11 closes, equity +0.34%. SPY fell on Dec 4 and Dec 7, so the SPY-above-VWAP filter correctly skipped those days. This is a plumbing/logic test, NOT evidence the strategy works. Judge it only after weeks of live data.
+- NOT verified live yet: the first live session starts Dec 8 14:30 UTC (6:30 PM Dubai), after the building agent expired. The operator must open the first intraday workflow run and the state_intraday.json commit, and check the Telegram message format.
+- Known risks: intraday.yml and the swing workflow can both rebuild docs/index.html around 21:40-21:50 UTC (rebase conflict possible; re-run the workflow or re-run journal.main()). Yahoo 5m data can lag or have gaps. A 16:00 bar can appear; handled.
+- Ideas for v2: short side, earnings-day skip, per-symbol gap filter, trailing stop, log skipped signals in the journal.
+
 ## Pending work
-1. Intraday book: separate state_intraday.json, 5-minute bars, flat at the close, labelled "delayed free data", own P&L, own section in Telegram and journal.
+1. (done, see above) Intraday book v1. Remaining: verify live, tune later.
 2. Earnings-date avoidance (skip or exit before earnings).
 3. LLM key for news review: create a Groq key on config-c, set as repo secret LLM_API_KEY (via the web editor settings page), confirm the next run's picks mention news review.
 4. Delete the 3 unused Groq keys above.
