@@ -1,6 +1,6 @@
 """Builds docs/index.html (GitHub Pages) from the ledger files. One entry per trade, with its reason."""
 import json, os, html
-BOOKS=[("Swing book (daily, main engine)","state.json"),("Intraday book (delayed free data, indicative only)","state_intraday.json")]
+BOOKS=[("Swing book (daily, main engine)","state.json"),("Swing book, 10% stop (test, same rules, same dollar risk)","state10.json"),("Intraday book (delayed free data, indicative only)","state_intraday.json")]
 START=100000.0
 def esc(x): return html.escape(str(x))
 def curve(eq,bench):
