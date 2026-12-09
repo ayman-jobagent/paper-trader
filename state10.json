@@ -1,0 +1,52 @@
+{
+ "cash": 100000.0,
+ "positions": {},
+ "trades": [],
+ "equity": [
+  {
+   "d": "2026-12-09",
+   "eq": 100000.0
+  }
+ ],
+ "bench": [
+  {
+   "d": "2026-12-09",
+   "c": 724.75
+  }
+ ],
+ "start_date": "2026-12-09",
+ "last_run": "2026-12-09",
+ "pending": [
+  {
+   "side": "BUY",
+   "sym": "BR",
+   "reason": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +17% (+21% vs SPY). revenue growth +43% (last fiscal year), net margin 27%, P/E 20, P/S 5.4, debt/equity 1.28. Breakout near 55\u2011day high with strong volume and a 17% 3\u2011month rally. Fundamentals are solid: 43% revenue growth, 27% net margin and a reasonable P/E 20. Upcoming earnings 2027-02-02 could confirm momentum.",
+   "setup": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +17% (+21% vs SPY)",
+   "fund": "revenue growth +43% (last fiscal year), net margin 27%, P/E 20, P/S 5.4, debt/equity 1.28",
+   "thesis": "Breakout near 55\u2011day high with strong volume and a 17% 3\u2011month rally. Fundamentals are solid: 43% revenue growth, 27% net margin and a reasonable P/E 20. Upcoming earnings 2027-02-02 could confirm momentum.",
+   "px": 196.14999389648438,
+   "queued": "2026-12-09"
+  },
+  {
+   "side": "BUY",
+   "sym": "LH",
+   "reason": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +26% (+30% vs SPY). revenue growth +7% (last fiscal year), net margin 6%, P/E 36, P/S 2.2, debt/equity 0.70. Breakout near 55\u2011day high, 26% 3\u2011month gain and 1.6x average volume. Fundamentals are decent with 7% revenue growth and a 6% margin; valuation is high (P/E 36) but the breakout suggests short\u2011term upside. Earnings on 2027-02-23 will be a catalyst.",
+   "setup": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +26% (+30% vs SPY)",
+   "fund": "revenue growth +7% (last fiscal year), net margin 6%, P/E 36, P/S 2.2, debt/equity 0.70",
+   "thesis": "Breakout near 55\u2011day high, 26% 3\u2011month gain and 1.6x average volume. Fundamentals are decent with 7% revenue growth and a 6% margin; valuation is high (P/E 36) but the breakout suggests short\u2011term upside. Earnings on 2027-02-23 will be a catalyst.",
+   "px": 386.3800048828125,
+   "queued": "2026-12-09"
+  },
+  {
+   "side": "BUY",
+   "sym": "GEHC",
+   "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +25% (+30% vs SPY). revenue growth +5% (last fiscal year), net margin 10%, P/E 17, P/S 1.8, debt/equity 0.86. Pullback in an uptrend; RSI 40 and price still above 200\u2011day average, indicating strength. Fundamentals are attractive: 5% revenue growth, 10% margin, low P/E 17 and modest P/S 1.8. Earnings on 2027-02-03 could validate the trend.",
+   "setup": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +25% (+30% vs SPY)",
+   "fund": "revenue growth +5% (last fiscal year), net margin 10%, P/E 17, P/S 1.8, debt/equity 0.86",
+   "thesis": "Pullback in an uptrend; RSI 40 and price still above 200\u2011day average, indicating strength. Fundamentals are attractive: 5% revenue growth, 10% margin, low P/E 17 and modest P/S 1.8. Earnings on 2027-02-03 could validate the trend.",
+   "px": 80.52999877929688,
+   "queued": "2026-12-09"
+  }
+ ],
+ "bench0": 724.75
+}

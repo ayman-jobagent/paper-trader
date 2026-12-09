@@ -1,14 +1,6 @@
 {
- "cash": 76317.19062699891,
+ "cash": 60715.49599433901,
  "positions": {
-  "WST": {
-   "shares": 21,
-   "entry": 374.07371221923825,
-   "entry_date": "2026-12-08",
-   "stop": 344.1478152416992,
-   "high": 376.2674865722656,
-   "reason": "pullback in an uptrend: RSI 25, above the 200-day average, still near the 50-day, 3-month return +11% (+16% vs SPY). revenue growth +2% (last fiscal year), net margin 17%, P/E 53, P/S 9.0, debt/equity 0.07. (rules only, no news review)"
-  },
   "ACGL": {
    "shares": 75,
    "entry": 105.27516816711424,
@@ -24,6 +16,30 @@
    "stop": 85.8481635241699,
    "high": 95.05000305175781,
    "reason": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +2% (+8% vs SPY). revenue growth +8% (last fiscal year), net margin 13%, P/E 24, P/S 3.2, debt/equity 0.47. (rules only, no news review)"
+  },
+  "NDAQ": {
+   "shares": 68,
+   "entry": 116.31619694519041,
+   "entry_date": "2026-12-09",
+   "stop": 107.01090118957518,
+   "high": 117.91999816894531,
+   "reason": "breakout: closed within 1% of its 55-day high on 2.2x average volume, 3-month return +23% (+28% vs SPY). revenue growth +8% (last fiscal year), net margin 42%, P/E 36, P/S 15.1, debt/equity 0.71. (rules only, no news review)"
+  },
+  "REGN": {
+   "shares": 7,
+   "entry": 1056.0549999999998,
+   "entry_date": "2026-12-09",
+   "stop": 971.5705999999999,
+   "high": 1068.0,
+   "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +31% (+36% vs SPY). revenue growth +21% (last fiscal year), net margin 77%, P/E 22, P/S 17.0, debt/equity 0.06. (rules only, no news review)"
+  },
+  "BR": {
+   "shares": 40,
+   "entry": 197.72752877807616,
+   "entry_date": "2026-12-09",
+   "stop": 181.90932647583008,
+   "high": 197.72752877807616,
+   "reason": "breakout: closed within 1% of its 55-day high on 1.5x average volume, 3-month return +17% (+22% vs SPY). revenue growth +43% (last fiscal year), net margin 27%, P/E 20, P/S 5.4, debt/equity 1.28. (rules only, no news review)"
   }
  },
  "trades": [
@@ -50,6 +66,40 @@
    "shares": 85,
    "price": 93.31,
    "reason": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +2% (+8% vs SPY). revenue growth +8% (last fiscal year), net margin 13%, P/E 24, P/S 3.2, debt/equity 0.47. (rules only, no news review)"
+  },
+  {
+   "date": "2026-12-09",
+   "side": "SELL",
+   "sym": "WST",
+   "shares": 21,
+   "price": 362.35,
+   "reason": "closed more than 2% under the 50-day average, trend broken",
+   "pl": -246.26,
+   "pl_pct": -0.0313
+  },
+  {
+   "date": "2026-12-09",
+   "side": "BUY",
+   "sym": "NDAQ",
+   "shares": 68,
+   "price": 116.32,
+   "reason": "breakout: closed within 1% of its 55-day high on 2.2x average volume, 3-month return +23% (+28% vs SPY). revenue growth +8% (last fiscal year), net margin 42%, P/E 36, P/S 15.1, debt/equity 0.71. (rules only, no news review)"
+  },
+  {
+   "date": "2026-12-09",
+   "side": "BUY",
+   "sym": "REGN",
+   "shares": 7,
+   "price": 1056.05,
+   "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +31% (+36% vs SPY). revenue growth +21% (last fiscal year), net margin 77%, P/E 22, P/S 17.0, debt/equity 0.06. (rules only, no news review)"
+  },
+  {
+   "date": "2026-12-09",
+   "side": "BUY",
+   "sym": "BR",
+   "shares": 40,
+   "price": 197.73,
+   "reason": "breakout: closed within 1% of its 55-day high on 1.5x average volume, 3-month return +17% (+22% vs SPY). revenue growth +43% (last fiscal year), net margin 27%, P/E 20, P/S 5.4, debt/equity 1.28. (rules only, no news review)"
   }
  ],
  "equity": [
@@ -60,6 +110,10 @@
   {
    "d": "2026-12-08",
    "eq": 99697.16
+  },
+  {
+   "d": "2026-12-09",
+   "eq": 99488.85
   }
  ],
  "bench": [
@@ -70,45 +124,49 @@
   {
    "d": "2026-12-08",
    "c": 724.36
+  },
+  {
+   "d": "2026-12-09",
+   "c": 724.75
   }
  ],
  "start_date": "2026-12-07",
- "last_run": "2026-12-08",
+ "last_run": "2026-12-09",
  "pending": [
   {
    "side": "SELL",
-   "sym": "WST",
+   "sym": "MDT",
    "reason": "closed more than 2% under the 50-day average, trend broken"
   },
   {
    "side": "BUY",
-   "sym": "NDAQ",
-   "reason": "breakout: closed within 1% of its 55-day high on 2.2x average volume, 3-month return +23% (+28% vs SPY). revenue growth +8% (last fiscal year), net margin 42%, P/E 36, P/S 15.1, debt/equity 0.71. (rules only, no news review)",
-   "setup": "breakout: closed within 1% of its 55-day high on 2.2x average volume, 3-month return +23% (+28% vs SPY)",
-   "fund": "revenue growth +8% (last fiscal year), net margin 42%, P/E 36, P/S 15.1, debt/equity 0.71",
-   "thesis": "",
-   "px": 116.0199966430664,
-   "queued": "2026-12-08"
+   "sym": "LH",
+   "reason": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +26% (+30% vs SPY). revenue growth +7% (last fiscal year), net margin 6%, P/E 36, P/S 2.2, debt/equity 0.70. Breakout near 55\u2011day high on elevated volume aligns with its strong 26% 3\u2011month rally and solid revenue growth (+7%). Fundamentals are healthy with decent margins and manageable debt, supporting further upside. A miss on the Feb\u202f23\u202f2027 earnings or a sharp guidance cut would invalidate the trade.",
+   "setup": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +26% (+30% vs SPY)",
+   "fund": "revenue growth +7% (last fiscal year), net margin 6%, P/E 36, P/S 2.2, debt/equity 0.70",
+   "thesis": "Breakout near 55\u2011day high on elevated volume aligns with its strong 26% 3\u2011month rally and solid revenue growth (+7%). Fundamentals are healthy with decent margins and manageable debt, supporting further upside. A miss on the Feb\u202f23\u202f2027 earnings or a sharp guidance cut would invalidate the trade.",
+   "px": 386.3800048828125,
+   "queued": "2026-12-09"
   },
   {
    "side": "BUY",
-   "sym": "REGN",
-   "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +31% (+36% vs SPY). revenue growth +21% (last fiscal year), net margin 77%, P/E 22, P/S 17.0, debt/equity 0.06. (rules only, no news review)",
-   "setup": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +31% (+36% vs SPY)",
-   "fund": "revenue growth +21% (last fiscal year), net margin 77%, P/E 22, P/S 17.0, debt/equity 0.06",
-   "thesis": "",
-   "px": 1060.47998046875,
-   "queued": "2026-12-08"
+   "sym": "GEHC",
+   "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +25% (+30% vs SPY). revenue growth +5% (last fiscal year), net margin 10%, P/E 17, P/S 1.8, debt/equity 0.86. Pullback in an uptrend with RSI around 40 and price still above the 200\u2011day average matches its steady 25% 3\u2011month gain and attractive valuation (P/E\u202f17, P/S\u202f1.8). Revenue growth (+5%) and decent margins back the setup; a downgrade or a earnings surprise on Feb\u202f3\u202f2027 could turn it negative.",
+   "setup": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +25% (+30% vs SPY)",
+   "fund": "revenue growth +5% (last fiscal year), net margin 10%, P/E 17, P/S 1.8, debt/equity 0.86",
+   "thesis": "Pullback in an uptrend with RSI around 40 and price still above the 200\u2011day average matches its steady 25% 3\u2011month gain and attractive valuation (P/E\u202f17, P/S\u202f1.8). Revenue growth (+5%) and decent margins back the setup; a downgrade or a earnings surprise on Feb\u202f3\u202f2027 could turn it negative.",
+   "px": 80.52999877929688,
+   "queued": "2026-12-09"
   },
   {
    "side": "BUY",
-   "sym": "BR",
-   "reason": "breakout: closed within 1% of its 55-day high on 1.5x average volume, 3-month return +17% (+22% vs SPY). revenue growth +43% (last fiscal year), net margin 27%, P/E 20, P/S 5.4, debt/equity 1.28. (rules only, no news review)",
-   "setup": "breakout: closed within 1% of its 55-day high on 1.5x average volume, 3-month return +17% (+22% vs SPY)",
-   "fund": "revenue growth +43% (last fiscal year), net margin 27%, P/E 20, P/S 5.4, debt/equity 1.28",
-   "thesis": "",
-   "px": 196.5399932861328,
-   "queued": "2026-12-08"
+   "sym": "ADSK",
+   "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +12% (+17% vs SPY). revenue growth +18% (last fiscal year), net margin 16%, P/E 44, P/S 6.9, debt/equity 0.91. Pullback in an uptrend with RSI ~40 and price near the 50\u2011day average fits its robust 12% 3\u2011month outperformance and strong top\u2011line growth (+18%). Though P/E is high (44), the company\u2019s expanding margins and solid cash flow support the trade. A disappointing Feb\u202f25\u202f2027 earnings or a major analyst downgrade would undermine the thesis.",
+   "setup": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +12% (+17% vs SPY)",
+   "fund": "revenue growth +18% (last fiscal year), net margin 16%, P/E 44, P/S 6.9, debt/equity 0.91",
+   "thesis": "Pullback in an uptrend with RSI ~40 and price near the 50\u2011day average fits its robust 12% 3\u2011month outperformance and strong top\u2011line growth (+18%). Though P/E is high (44), the company\u2019s expanding margins and solid cash flow support the trade. A disappointing Feb\u202f25\u202f2027 earnings or a major analyst downgrade would undermine the thesis.",
+   "px": 237.44000244140625,
+   "queued": "2026-12-09"
   }
  ],
  "bench0": 721.1900024414062
