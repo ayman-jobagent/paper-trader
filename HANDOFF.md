@@ -19,7 +19,7 @@ Written Dec 8 2026 by the first task agent (expired 6:43 PM Dubai). Owner: Ayman
 ## Schedules
 - .github/workflows/trade.yml: cron "45 21 * * 1-5" (UTC), after the US close. GitHub cron is unreliable; on Dec 7 it ran about 1 h late (22:40 UTC) and still succeeded. Watch drift, and make sure the run fills the queued orders correctly even when late.
 - .github/workflows/resend.yml: manual resend of the picks and a how-it-works message.
-- .github/workflows/intraday.yml: intraday book, every 10 min during US market hours (see Intraday book).
+- .github/workflows/intraday.yml: intraday book, cron "*/10 14-21 * * 1-5" UTC. GitHub throttles this in practice: Dec 8 gave 9 runs (about hourly), Dec 9 gave one scheduled run at 15:34 UTC and none between 14:00 and 16:30. The bar replay keeps the day's trades and P&L correct when runs are sparse, so throttling costs timely Telegram alerts, not accuracy. Dispatch manually from the workflow page when the book needs to catch up inside a session.
 
 ## Secrets
 - Repo secrets (names only): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, LLM_API_KEY (set Dec 9, Groq key "paper-trader-llm"). Without a working LLM_API_KEY the picks say "rules only, no news review".
