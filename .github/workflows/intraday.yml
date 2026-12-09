@@ -11,21 +11,38 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: python intraday.py
+      # GitHub only honours this cron about once an hour, so each fire now runs the book
+      # five times, ten minutes apart, instead of once. The bar replay makes a late pass
+      # identical to an on-time one; this only restores the 10-minute cadence and the alerts.
+      - name: Run the book every 10 minutes for the next ~50 minutes
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-      - run: |
+        run: |
           git config user.name "paper-trader"; git config user.email "paper-trader@users.noreply.github.com"
-          for i in 1 2 3; do
-            git add state_intraday.json 2>/dev/null; git diff --cached --quiet && break
-            git commit -qm "intraday state" && git pull --rebase -q && git push -q && break
-            sleep 5
+          rc=0
+          for i in 1 2 3 4 5; do
+            echo "::group::intraday pass $i at $(date -u +%H:%M) UTC"
+            if ! python intraday.py; then rc=1; echo "intraday.py failed on pass $i"; break; fi
+            git add -A
+            if git diff --cached --quiet; then
+              echo "no state change on pass $i"
+            else
+              git commit -qm "intraday state"
+              for t in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
+            fi
+            echo "::endgroup::"
+            if [ "$(date -u +%H)" -ge 21 ]; then echo "session over, stopping"; break; fi
+            if [ "$i" -lt 5 ]; then sleep 600; fi
           done
+          exit $rc
+      - name: Rebuild the journal
+        run: |
           python -c "import journal; journal.main()"
-          git add docs; git diff --cached --quiet || (git commit -qm "journal" && git pull --rebase -q && git push -q)
+          git config user.name "paper-trader"; git config user.email "paper-trader@users.noreply.github.com"
+          git add -A; git diff --cached --quiet || (git commit -qm "journal" && git pull --rebase -q && git push -q)
