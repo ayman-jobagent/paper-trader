@@ -1,9 +1,11 @@
 """Swing book. Daily bars, run after the US close. Orders queued tonight fill at tomorrow's open.
 Rules find candidates and set risk; fundamentals and news are checked; the LLM writes the thesis and may veto."""
-import statistics, json
-import ledger, research
+import statistics, json, datetime as dt
+import ledger, research, data
 
 MAX_POS=10; POS_PCT=0.08; STOP_PCT=0.08; TRAIL=0.10; MIN_DOLLAR_VOL=30e6; MAX_NEW=3
+EARN_SKIP_DAYS=7   # do not open a name that reports within this many calendar days
+EARN_EXIT_DAYS=2   # exit a holding this many calendar days before its report
 
 def sma(c,n): return sum(c[-n:])/n
 def rsi(c,n=14):
@@ -47,6 +49,14 @@ def quality_ok(f):
 
 def step(s,px,spy,today):
     notes=[]; last={k:v[-1]["c"] for k,v in px.items()}
+    # earnings calendar: never open or hold through a report
+    try: earn=data.earnings_dates(list(s["positions"]))
+    except Exception as e: earn={}; print("earnings calendar failed",type(e).__name__)
+    def days_to(sym):
+        e=earn.get(sym)
+        if not e: return None
+        try: return (dt.date.fromisoformat(e)-dt.date.fromisoformat(today)).days
+        except Exception: return None
     # 1. fill orders queued on the previous run at today's open
     pend=s.get("pending",[]); s["pending"]=[]
     for o in pend:
@@ -71,28 +81,37 @@ def step(s,px,spy,today):
             pl=ledger.sell(s,sym,fill,today,"stop hit (trailing 10% from the high, initial 8%)")
             notes.append(dict(kind="STOP",sym=sym,px=fill,why="stop hit",pl=pl))
         else:
+            de=days_to(sym); queued=False
+            if de is not None and 0<de<=EARN_EXIT_DAYS:
+                s["pending"].append(dict(side="SELL",sym=sym,reason=f"earnings {earn[sym]}: selling before the report so the book is not exposed to the gap"))
+                queued=True
             c=[x["c"] for x in b]
-            if len(c)>=50 and c[-1]<sma(c,50)*0.98: s["pending"].append(dict(side="SELL",sym=sym,reason="closed more than 2% under the 50-day average, trend broken"))
+            if not queued and len(c)>=50 and c[-1]<sma(c,50)*0.98: s["pending"].append(dict(side="SELL",sym=sym,reason="closed more than 2% under the 50-day average, trend broken"))
     # 3. new candidates
     slots=MAX_POS-len(s["positions"])-sum(1 for o in s["pending"] if o["side"]=="BUY")
     if slots<=0: return notes
     spy_c=[x["c"] for x in spy]; cands=[]
     for sym,b in px.items():
         if sym in s["positions"] or b[-1]["d"]!=today: continue
+        de=days_to(sym)
+        if de is not None and 0<=de<=EARN_SKIP_DAYS:
+            print(f"skip {sym}: earnings {earn[sym]} inside the {EARN_SKIP_DAYS}-day window"); continue
         g=signal(b,spy_c)
         if g: cands.append((sym,g))
     cands.sort(key=lambda x:-x[1]["score"]); short=cands[:10]
+    try: earn.update(data.earnings_dates([x[0] for x in short]))
+    except Exception: pass
     pack=[]
     for sym,g in short:
         f=research.fundamentals(sym,g["px"])
         if not quality_ok(f): continue
-        pack.append(dict(sym=sym,setup=g["setup"],fund=fmt(f),px=g["px"],news=research.news(sym,4)))
+        pack.append(dict(sym=sym,setup=g["setup"],fund=fmt(f),px=g["px"],earnings=(f"reports {earn[sym]}" if sym in earn else "no earnings date published"),news=research.news(sym,4)))
         if len(pack)>=6: break
     if not pack: return notes
     n_pick=min(slots,MAX_NEW)
     out=research.llm(json.dumps(dict(candidates=pack,slots=n_pick)),
         system="You are the analyst for a paper-trading swing book (US stocks, holding days to weeks). For each candidate you get a rule-based technical setup, basic fundamentals and recent headlines. "
-               f"Pick at most {n_pick} to buy. Veto a candidate if the headlines show a serious problem (fraud, guidance cut, lawsuit, downgrade wave) or the fundamentals clash with the setup. "
+               f"Pick at most {n_pick} to buy. Veto a candidate if the headlines show a serious problem (fraud, guidance cut, lawsuit, downgrade wave) or the fundamentals clash with the setup. Note any upcoming earnings date given. "
                'Reply as JSON: {"picks":[{"sym":"X","thesis":"2-3 plain sentences: why this setup, what the fundamentals and news say, what would prove it wrong"}],"vetoed":[{"sym":"Y","why":"..."}]}. Use only the data given.')
     if out and isinstance(out.get("picks"),list):
         valid={p["sym"]:p for p in pack}
