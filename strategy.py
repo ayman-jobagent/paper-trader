@@ -47,7 +47,9 @@ def quality_ok(f):
     if f.get("net_margin",0)<0 and f.get("rev_growth",0)<0.15: return False
     return True
 
-def step(s,px,spy,today):
+def step(s,px,spy,today,stop_pct=None,pos_pct=None):
+    stop_pct=STOP_PCT if stop_pct is None else stop_pct   # a second book can run the same rules with a different stop
+    pos_pct=POS_PCT if pos_pct is None else pos_pct
     notes=[]; last={k:v[-1]["c"] for k,v in px.items()}
     # earnings calendar: never open or hold through a report
     try: earn=data.earnings_dates(list(s["positions"]))
@@ -66,7 +68,7 @@ def step(s,px,spy,today):
         if o["side"]=="BUY":
             if len(s["positions"])>=MAX_POS or o["sym"] in s["positions"]: continue
             eq=ledger.equity(s,last)
-            if ledger.buy(s,o["sym"],op,min(eq*POS_PCT,s["cash"]),today,o["reason"],STOP_PCT):
+            if ledger.buy(s,o["sym"],op,min(eq*pos_pct,s["cash"]),today,o["reason"],stop_pct):
                 notes.append(dict(kind="BUY",sym=o["sym"],px=op,why=o.get("setup",""),thesis=o.get("thesis",""),fund=o.get("fund",""),stop=s["positions"][o["sym"]]["stop"] if o["sym"] in s["positions"] else None))
         else:
             pl=ledger.sell(s,o["sym"],op,today,o["reason"])
