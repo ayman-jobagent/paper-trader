@@ -14,6 +14,7 @@ Written Dec 8 2026 by the first task agent (expired 6:43 PM Dubai). Owner: Ayman
 - data.py: free market data (daily bars, delayed). ledger.py: positions, orders, fills, P&L. research.py: signals and news/filings lookups (SEC EDGAR needs a descriptive Mozilla/5.0 User-Agent with a contact; example.org form works). strategy.py: swing rules and picks with reasons. journal.py: builds docs/ pages. run.py: daily run, composes the Telegram message in HTML blocks, Friday weekly scorecard. resend.py: resends the picks in clean format. state.json: the swing book state. docs/: GitHub Pages journal (main branch, /docs): https://ayman-jobagent.github.io/paper-trader/
 - Orders queue at the close and fill at the next US open.
 - Earnings guard (Dec 9): strategy.step() fetches earnings dates for the holdings and for the top 10 candidates only (about 20 Yahoo calls), passes the date to the LLM in the candidate pack, and never blocks a pick when the date is unknown.
+- Second swing book (Dec 10, user request): run.py runs the same strategy.step() a second time against state10.json with a 10% stop and 6.4% of equity per position, so dollar risk per trade equals the main book (8% notional x 8% stop = 0.64% of equity). Same entry rules, same $100k start, same earnings guard. The main book stays at 8%. Journal section: "Swing book, 10% stop (test, same rules, same dollar risk)". It sends its own short Telegram message only on days it trades, plus Fridays, to keep his phone quiet.
 - Current swing state: 3 buys queued Dec 7 night, filling Dec 8 US open: WST, ACGL, MDT.
 
 ## Schedules
@@ -58,6 +59,7 @@ Verdict: v1 shows NO measurable edge. Gross it is break-even and any realistic c
 4. (done Dec 9, operator) Revoked the 3 unused Groq keys (paper-trader, paper-trader-2, ptr3), all never used. Kept "job-chat bot 2" and the new "paper-trader-llm".
 5. Check that the first fills show in the next Telegram summary, and that the Friday scorecard works.
 6. __pycache__ got committed once; remove it and add a .gitignore.
+7. Compare the 8% and 10% stop books once both have a few weeks of trades. Report the difference in plain numbers; do not tune either book on a short sample.
 
 ## Gotchas
 - Files are pushed via the GitHub web editor (no git credentials in the sandbox). Nested paths: open /new/main/<folder> and type only the file name. Raw/API reads can be cached a minute.
