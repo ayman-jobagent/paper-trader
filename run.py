@@ -60,13 +60,43 @@ def compose(today,sm,notes,journal_url):
     out.append(f'<a href="{journal_url}">Full journal</a>')
     return "\n\n".join(out)
 
+BOOK2_FILE="state10.json"; BOOK2_STOP=0.10
+BOOK2_POS=0.064   # same dollar risk as the main book: 8% of equity x 8% stop, at a 10% stop = 6.4% of equity
+def block2(n):
+    k=n["kind"]; sym=E(n["sym"])
+    if k in ("QUEUE","BUY"):
+        L=[f"<b>{sym}</b>  {'buy at tomorrow open' if k=='QUEUE' else 'bought'}"]
+        if n.get("px"): L.append(f"{'Close' if k=='QUEUE' else 'Price'}: {money(n['px'])}")
+        px=n.get("px")
+        if px:
+            st=n.get("stop") or px*(1-BOOK2_STOP)
+            L.append(f"Stop: about {money(st)} ({(st/px-1)*100:+.0f}%)")
+        return "\n".join(L)
+    L=[f"<b>{sym}</b>  {'sold' if k=='SELL' else 'stopped out'}",f"Price: {money(n['px'])}",f"P/L: {'+' if n['pl']>=0 else '-'}${abs(n['pl']):,.0f}"]
+    return "\n".join(L)
+def compose2(today,sm,notes):
+    L=[f"<b>10% stop test book, {E(today)}</b>",
+       f"Equity: <b>${sm['equity']:,.0f}</b> ({sm['ret']*100:+.2f}%)",
+       f"S&amp;P 500 (SPY): {sm['spy']*100:+.2f}%",
+       f"Open positions: {sm['open']}"]
+    out=["\n".join(L)]
+    for n in notes:
+        if n["kind"] in ("QUEUE","BUY","SELL","STOP"): out.append(block2(n))
+    if not notes: out.append("No new trades today.")
+    return "\n\n".join(out)
+
 def main():
     s=ledger.load()
     spy=data.bars("SPY","1y")
     if not spy: print("no SPY data, abort"); sys.exit(0)
     today=spy[-1]["d"]
     if s["last_run"]==today: print("already ran for",today); return
-    syms=list(dict.fromkeys(list(s["positions"])+[o["sym"] for o in s.get("pending",[])]+(data.universe() if strategy else [])))
+    extra=[]
+    if os.path.exists(BOOK2_FILE):
+        try:
+            s2=json.load(open(BOOK2_FILE)); extra=list(s2.get("positions",{}))+[o["sym"] for o in s2.get("pending",[])]
+        except Exception: extra=[]
+    syms=list(dict.fromkeys(list(s["positions"])+[o["sym"] for o in s.get("pending",[])]+extra+(data.universe() if strategy else [])))
     px=data.fetch_all(syms) if syms else {}
     last={k:v[-1]["c"] for k,v in px.items()}
     notes=[]
@@ -75,6 +105,23 @@ def main():
     eq=ledger.mark(s,today,last,spy[-1]["c"]); s["last_run"]=today; ledger.save(s)
     sm=ledger.summary(s)
     msg=compose(today,sm,notes,"https://ayman-jobagent.github.io/paper-trader/")
+    # second book: identical rules, a 10% stop instead of 8%, sized to the same dollar risk
+    sm2=None; notes2=[]
+    if strategy:
+        try:
+            ledger.FILE=BOOK2_FILE
+            s2=ledger.load()
+            if s2.get("last_run")!=today:
+                notes2=strategy.step(s2,px,spy,today,stop_pct=BOOK2_STOP,pos_pct=BOOK2_POS)
+                ledger.mark(s2,today,last,spy[-1]["c"]); s2["last_run"]=today; ledger.save(s2)
+            sm2=ledger.summary(s2)
+        except Exception as e:
+            print("10% book failed",type(e).__name__,e)
+        finally:
+            ledger.FILE="state.json"
     journal.main()
     tg(msg)
+    if sm2 and (notes2 or dt.date.fromisoformat(today).weekday()==4):
+        try: tg(compose2(today,sm2,notes2))
+        except Exception as e: print("10% book telegram failed",type(e).__name__)
 if __name__=="__main__": main()
