@@ -21,7 +21,7 @@ Written Dec 8 2026 by the first task agent (expired 6:43 PM Dubai). Owner: Ayman
 - .github/workflows/intraday.yml: intraday book, every 10 min during US market hours (see Intraday book).
 
 ## Secrets
-- Repo secrets (names only): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID. LLM_API_KEY is NOT set. Without it the picks say "rules only, no news review".
+- Repo secrets (names only): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, LLM_API_KEY (set Dec 9, Groq key "paper-trader-llm"). Without a working LLM_API_KEY the picks say "rules only, no news review".
 - GitHub dummy account ayman-jobagent; vault item "GitHub login (aymanmostafa.re)" (sudo confirm-access step).
 - Groq console (console.groq.com/keys): the Groq key "job-chat bot 2" is used by the job-chat repo, KEEP it. Unused keys to delete: "paper-trader", "paper-trader-2" and "ptr3". The console hangs on config-h; use config-c (signed in to Groq).
 - Nothing secret is in the repo or in memory.
@@ -53,8 +53,8 @@ Verdict: v1 shows NO measurable edge. Gross it is break-even and any realistic c
 ## Pending work
 1. (done, see above) Intraday book v1. Remaining: verify live, tune later.
 2. Earnings-date avoidance (skip or exit before earnings).
-3. LLM key for news review: create a Groq key on config-c, set as repo secret LLM_API_KEY (via the web editor settings page), confirm the next run's picks mention news review.
-4. Delete the 3 unused Groq keys above.
+3. (done Dec 9, operator) LLM key for news review: Groq key "paper-trader-llm" created on config-c and set as the repo secret LLM_API_KEY. Still to confirm: the next swing run's picks mention news review.
+4. (done Dec 9, operator) Revoked the 3 unused Groq keys (paper-trader, paper-trader-2, ptr3), all never used. Kept "job-chat bot 2" and the new "paper-trader-llm".
 5. Check that the first fills show in the next Telegram summary, and that the Friday scorecard works.
 6. __pycache__ got committed once; remove it and add a .gitignore.
 
