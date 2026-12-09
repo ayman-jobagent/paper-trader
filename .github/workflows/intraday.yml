@@ -1,7 +1,7 @@
 name: intraday
 on:
   schedule:
-    - cron: "*/10 14-21 * * 1-5"
+    - cron: "5 14-21 * * 1-5"
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,9 +16,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      # GitHub only honours this cron about once an hour, so each fire now runs the book
-      # five times, ten minutes apart, instead of once. The bar replay makes a late pass
-      # identical to an on-time one; this only restores the 10-minute cadence and the alerts.
+      # GitHub honours a */10 cron only about once an hour, so the cron is hourly on purpose and
+      # each fire runs the book five times, ten minutes apart. That covers the hour at a real
+      # 10-minute cadence, and the bar replay makes a late pass identical to an on-time one.
       - name: Run the book every 10 minutes for the next ~50 minutes
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
