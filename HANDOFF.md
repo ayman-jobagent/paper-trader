@@ -13,6 +13,7 @@ Written Dec 8 2026 by the first task agent (expired 6:43 PM Dubai). Owner: Ayman
 ## Architecture
 - data.py: free market data (daily bars, delayed). ledger.py: positions, orders, fills, P&L. research.py: signals and news/filings lookups (SEC EDGAR needs a descriptive Mozilla/5.0 User-Agent with a contact; example.org form works). strategy.py: swing rules and picks with reasons. journal.py: builds docs/ pages. run.py: daily run, composes the Telegram message in HTML blocks, Friday weekly scorecard. resend.py: resends the picks in clean format. state.json: the swing book state. docs/: GitHub Pages journal (main branch, /docs): https://ayman-jobagent.github.io/paper-trader/
 - Orders queue at the close and fill at the next US open.
+- Earnings guard (Dec 9): strategy.step() fetches earnings dates for the holdings and for the top 10 candidates only (about 20 Yahoo calls), passes the date to the LLM in the candidate pack, and never blocks a pick when the date is unknown.
 - Current swing state: 3 buys queued Dec 7 night, filling Dec 8 US open: WST, ACGL, MDT.
 
 ## Schedules
@@ -52,7 +53,7 @@ Verdict: v1 shows NO measurable edge. Gross it is break-even and any realistic c
 
 ## Pending work
 1. (done, see above) Intraday book v1. Remaining: verify live, tune later.
-2. Earnings-date avoidance (skip or exit before earnings).
+2. (done Dec 9, operator) Earnings-date avoidance. data.earnings_date()/earnings_dates() read Yahoo's quoteSummary calendarEvents (crumb flow, no key needed; often an estimate). strategy.py skips new candidates reporting within EARN_SKIP_DAYS=7 calendar days, and queues a SELL for a holding whose report is EARN_EXIT_DAYS=2 or fewer days away (fills the next open, so the book is flat before the report). Unknown date means no guard and never blocks a pick. Nasdaq's calendar API 403s Python-urllib, so it is not used. Unit-checked for the exit/no-exit/unknown/failure paths.
 3. (done Dec 9, operator) LLM key for news review: Groq key "paper-trader-llm" created on config-c and set as the repo secret LLM_API_KEY. Still to confirm: the next swing run's picks mention news review.
 4. (done Dec 9, operator) Revoked the 3 unused Groq keys (paper-trader, paper-trader-2, ptr3), all never used. Kept "job-chat bot 2" and the new "paper-trader-llm".
 5. Check that the first fills show in the next Telegram summary, and that the Friday scorecard works.
