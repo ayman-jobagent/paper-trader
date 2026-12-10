@@ -55,11 +55,13 @@ Verdict: v1 shows NO measurable edge. Gross it is break-even and any realistic c
 ## Pending work
 1. (done, see above) Intraday book v1. Remaining: verify live, tune later.
 2. (done Dec 9, operator) Earnings-date avoidance. data.earnings_date()/earnings_dates() read Yahoo's quoteSummary calendarEvents (crumb flow, no key needed; often an estimate). strategy.py skips new candidates reporting within EARN_SKIP_DAYS=7 calendar days, and queues a SELL for a holding whose report is EARN_EXIT_DAYS=2 or fewer days away (fills the next open, so the book is flat before the report). Unknown date means no guard and never blocks a pick. Nasdaq's calendar API 403s Python-urllib, so it is not used. Unit-checked for the exit/no-exit/unknown/failure paths.
-3. (done Dec 9, operator) LLM key for news review: Groq key "paper-trader-llm" created on config-c and set as the repo secret LLM_API_KEY. Still to confirm: the next swing run's picks mention news review.
+3. (done Dec 9, operator) LLM key for news review: Groq key "paper-trader-llm" created on config-c and set as the repo secret LLM_API_KEY. CONFIRMED LIVE Dec 9 and Dec 10: new candidates carry a written thesis (setup, fundamentals, what would prove it wrong) and no entry says "rules only".
 4. (done Dec 9, operator) Revoked the 3 unused Groq keys (paper-trader, paper-trader-2, ptr3), all never used. Kept "job-chat bot 2" and the new "paper-trader-llm".
-5. Check that the first fills show in the next Telegram summary, and that the Friday scorecard works.
+5. First fills confirmed in the Dec 9 and Dec 10 runs (8% book and the 10% book). Still to check: the Friday scorecard block (first appears with the Dec 11 session run).
 6. __pycache__ got committed once; remove it and add a .gitignore.
 7. Compare the 8% and 10% stop books once both have a few weeks of trades. Report the difference in plain numbers; do not tune either book on a short sample.
+8. Watch the same-day trend break. ADSK on Dec 10 was bought at the open and then closed more than 2% under its 50-day average, so a SELL was queued for the next open: a one-day round trip that pays slippage twice. Main, Dec 11: no rule change yet, log it and revisit if it repeats.
+9. The 10% book is a 10% TRAILING stop, not a fixed 10% from entry: the shared TRAIL=0.10 pulls the stop to 10% under the running high, so its dollar risk runs 91-98% of the 8% book's on the same names. Main, Dec 11: leave it as is, it is a fair reading of the ask; the journal now says so on the page.
 
 ## Gotchas
 - Files are pushed via the GitHub web editor (no git credentials in the sandbox). Nested paths: open /new/main/<folder> and type only the file name. Raw/API reads can be cached a minute.
