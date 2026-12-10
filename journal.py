@@ -1,6 +1,7 @@
 """Builds docs/index.html (GitHub Pages) from the ledger files. One entry per trade, with its reason."""
 import json, os, html
-BOOKS=[("Swing book (daily, main engine)","state.json"),("Swing book, 10% stop (test, same rules, same dollar risk)","state10.json"),("Intraday book (delayed free data, indicative only)","state_intraday.json")]
+NOTES={"state10.json":"The stop trails 10% under the running high: it starts 10% under the entry and only moves up, so it is a stop trigger distance rather than a loss cap. A gap can fill well below it."}
+BOOKS=[("Swing book (daily, main engine)","state.json"),("Swing book, 10% trailing stop (test, same rules, same dollar risk)","state10.json"),("Intraday book (delayed free data, indicative only)","state_intraday.json")]
 START=100000.0
 def esc(x): return html.escape(str(x))
 def curve(eq,bench):
@@ -21,7 +22,7 @@ def book(title,f):
             rows.append((t["date"],t["sym"],b,t,wins/closed,closed))
     eq=s["equity"][-1]["eq"] if s["equity"] else START; ret=eq/START-1
     spy=(s["bench"][-1]["c"]/s.get("bench0",s["bench"][0]["c"])-1) if s["bench"] else 0
-    out=[f"<h2>{esc(title)}</h2>",f'<div class=k><b>${eq:,.0f}</b> equity<br><span class=m>{ret*100:+.2f}% since start</span></div><div class=k><b>{spy*100:+.2f}%</b> SPY<br><span class=m>same period</span></div><div class=k><b>{(str(round(wins/closed*100))+"%") if closed else "n/a"}</b> win rate<br><span class=m>{closed} closed trades</span></div><div class=k><b>{len(s["positions"])}</b> open positions</div>',curve(s["equity"],s["bench"])]
+    out=[f"<h2>{esc(title)}</h2>"]+([f'<p class=m>{esc(NOTES[f])}</p>'] if f in NOTES else [])+[f'<div class=k><b>${eq:,.0f}</b> equity<br><span class=m>{ret*100:+.2f}% since start</span></div><div class=k><b>{spy*100:+.2f}%</b> SPY<br><span class=m>same period</span></div><div class=k><b>{(str(round(wins/closed*100))+"%") if closed else "n/a"}</b> win rate<br><span class=m>{closed} closed trades</span></div><div class=k><b>{len(s["positions"])}</b> open positions</div>',curve(s["equity"],s["bench"])]
     if s["positions"]:
         out.append("<h3>Open positions</h3>")
         for sym,p in s["positions"].items():
