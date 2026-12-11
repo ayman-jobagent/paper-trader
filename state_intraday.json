@@ -1,6 +1,17 @@
 {
- "cash": 100006.68981266023,
- "positions": {},
+ "cash": 80115.28837552645,
+ "positions": {
+  "REGN": {
+   "shares": 19,
+   "entry": 1046.9158651123046,
+   "entry_date": "2026-12-11",
+   "entry_ts": 1797003300,
+   "stop": 1031.739990234375,
+   "target": 1077.2676148681637,
+   "high": 1046.9158651123046,
+   "reason": "Opening-range breakout: close 1046.24 above the 30-minute high 1045.00, above VWAP 1042.74, volume 2.3x the day's average, SPY above its VWAP. Stop at the range low 1031.74, target 2R, flat by 15:50 ET"
+  }
+ },
  "trades": [
   {
    "date": "2026-12-08",
@@ -101,6 +112,15 @@
    "reason": "Flat before the close (no overnight risk in this book)",
    "pl": -90.12,
    "pl_pct": -0.0045
+  },
+  {
+   "date": "2026-12-11",
+   "time": "10:35",
+   "side": "BUY",
+   "sym": "REGN",
+   "shares": 19,
+   "price": 1046.92,
+   "reason": "Opening-range breakout: close 1046.24 above the 30-minute high 1045.00, above VWAP 1042.74, volume 2.3x the day's average, SPY above its VWAP. Stop at the range low 1031.74, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -118,7 +138,7 @@
   },
   {
    "d": "2026-12-11",
-   "eq": 100006.69
+   "eq": 100037.35
   }
  ],
  "bench": [
@@ -136,17 +156,33 @@
   },
   {
    "d": "2026-12-11",
-   "c": 705.33
+   "c": 706.48
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-11T15:37",
- "pending": [],
- "last_bar": 1797002700,
+ "last_run": "2026-12-11T15:47",
+ "pending": [
+  {
+   "sym": "PLD",
+   "stop": 124.31500244140625,
+   "reason": "Opening-range breakout: close 125.95 above the 30-minute high 125.51, above VWAP 125.50, volume 2.0x the day's average, SPY above its VWAP. Stop at the range low 124.32, target 2R, flat by 15:50 ET"
+  },
+  {
+   "sym": "UNP",
+   "stop": 282.8905029296875,
+   "reason": "Opening-range breakout: close 287.11 above the 30-minute high 285.81, above VWAP 285.47, volume 1.9x the day's average, SPY above its VWAP. Stop at the range low 282.89, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797003300,
  "day": "2026-12-11",
  "day_start_eq": 100006.68981266023,
- "entries_today": 0,
- "traded_today": [],
+ "entries_today": 3,
+ "traded_today": [
+  "REGN",
+  "T",
+  "PLD",
+  "UNP"
+ ],
  "halted": false,
  "label": "delayed free data",
  "bench0": 722.7899780273438,
