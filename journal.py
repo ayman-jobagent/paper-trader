@@ -1,7 +1,7 @@
 """Builds docs/index.html (GitHub Pages) from the ledger files. One entry per trade, with its reason."""
 import json, os, html
-NOTES={"state10.json":"The stop trails 10% under the running high: it starts 10% under the entry and only moves up, so it is a stop trigger distance rather than a loss cap. A gap can fill well below it."}
-BOOKS=[("Swing book (daily, main engine)","state.json"),("Swing book, 10% trailing stop (test, same rules, same dollar risk)","state10.json"),("Intraday book (delayed free data, indicative only)","state_intraday.json")]
+NOTES={"state_trend.json":"The rule: hold only while the daily close is above the 200-day simple moving average, exit on the first close below it, and pick the top 3 by 6-month price return from a fixed shortlist of 10 US stocks plus BTC and ETH. One third of equity per position. Orders queue at a close and fill at the next session's close, and the 200-day average is also the position's stop level.","state10.json":"The stop trails 10% under the running high: it starts 10% under the entry and only moves up, so it is a stop trigger distance rather than a loss cap. A gap can fill well below it."}
+BOOKS=[("Swing book (daily, main engine)","state.json"),("Swing book, 10% trailing stop (test, same rules, same dollar risk)","state10.json"),("Trend rule book (200-day average, top 3 by 6-month momentum)","state_trend.json"),("Intraday book (delayed free data, indicative only)","state_intraday.json")]
 START=100000.0
 def esc(x): return html.escape(str(x))
 def curve(eq,bench):
