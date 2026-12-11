@@ -1,0 +1,43 @@
+{
+ "cash": 100000.0,
+ "positions": {},
+ "trades": [],
+ "equity": [
+  {
+   "d": "2026-12-10",
+   "eq": 100000.0
+  }
+ ],
+ "bench": [
+  {
+   "d": "2026-12-10",
+   "c": 341.43
+  }
+ ],
+ "start_date": "2026-12-10",
+ "last_run": "2026-12-10",
+ "pending": [
+  {
+   "side": "BUY",
+   "sym": "AAPL",
+   "dollars": 33333.333333333336,
+   "stop_pct": 0.0960652063312959,
+   "reason": "Trend entry: close 341.43 is above the 200-day average 308.63, and its 6-month return +15.5% ranks in the top 3 of the shortlist. Exit trigger: the first close below 308.63."
+  },
+  {
+   "side": "BUY",
+   "sym": "META",
+   "dollars": 33333.333333333336,
+   "stop_pct": 0.03396930448931823,
+   "reason": "Trend entry: close 649.34 is above the 200-day average 627.28, and its 6-month return +14.2% ranks in the top 3 of the shortlist. Exit trigger: the first close below 627.28."
+  },
+  {
+   "side": "BUY",
+   "sym": "XOM",
+   "dollars": 33333.333333333336,
+   "stop_pct": 0.021442113406326513,
+   "reason": "Trend entry: close 161.01 is above the 200-day average 157.56, and its 6-month return +9.8% ranks in the top 3 of the shortlist. Exit trigger: the first close below 157.56."
+  }
+ ],
+ "bench0": 341.42999267578125
+}
