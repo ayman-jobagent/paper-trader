@@ -1,12 +1,12 @@
 {
- "cash": 81112.06044917296,
+ "cash": 62102.670360763535,
  "positions": {
   "BR": {
    "shares": 33,
    "entry": 193.90371672058103,
    "entry_date": "2026-12-10",
-   "stop": 176.4,
-   "high": 196.0,
+   "stop": 179.90999450683594,
+   "high": 199.89999389648438,
    "reason": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +17% (+21% vs SPY). revenue growth +43% (last fiscal year), net margin 27%, P/E 20, P/S 5.4, debt/equity 1.28. Breakout near 55\u2011day high with strong volume and a 17% 3\u2011month rally. Fundamentals are solid: 43% revenue growth, 27% net margin and a reasonable P/E 20. Upcoming earnings 2027-02-02 could confirm momentum."
   },
   "LH": {
@@ -24,6 +24,30 @@
    "stop": 71.76599807739258,
    "high": 79.73999786376953,
    "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +25% (+30% vs SPY). revenue growth +5% (last fiscal year), net margin 10%, P/E 17, P/S 1.8, debt/equity 0.86. Pullback in an uptrend; RSI 40 and price still above 200\u2011day average, indicating strength. Fundamentals are attractive: 5% revenue growth, 10% margin, low P/E 17 and modest P/S 1.8. Earnings on 2027-02-03 could validate the trend."
+  },
+  "ACGL": {
+   "shares": 62,
+   "entry": 102.48237725067138,
+   "entry_date": "2026-12-11",
+   "stop": 92.38949890136719,
+   "high": 102.65499877929688,
+   "reason": "pullback in an uptrend: RSI 29, above the 200-day average, still near the 50-day, 3-month return +6% (+14% vs SPY). revenue growth +14% (last fiscal year), net margin 22%, P/E 8, P/S 1.7. Strong revenue growth (+14%) and high net margin (22%) with a cheap P/E of 8 make the pullback setup attractive; the RSI 29 suggests oversold conditions and the uptrend remains intact. Positive fundamentals align with the technical pullback, and upcoming earnings on 2027-02-08 could confirm momentum. A miss on earnings or a downgrade would invalidate the trade."
+  },
+  "MDT": {
+   "shares": 71,
+   "entry": 89.72963938903807,
+   "entry_date": "2026-12-11",
+   "stop": 84.18482666015625,
+   "high": 93.5386962890625,
+   "reason": "pullback in an uptrend: RSI 19, above the 200-day average, still near the 50-day, 3-month return -1% (+7% vs SPY). revenue growth +8% (last fiscal year), net margin 13%, P/E 23, P/S 3.0, debt/equity 0.47. The pullback with RSI 19 indicates oversold pressure in an overall uptrend; Medtronic\u2019s solid 8% revenue growth, decent margin (13%) and reasonable valuation (P/E 23) support a rebound. Earnings on 2027-02-23 will be a catalyst\u2014weak guidance would flip the thesis."
+  },
+  "PTC": {
+   "shares": 32,
+   "entry": 196.3961969451904,
+   "entry_date": "2026-12-11",
+   "stop": 177.02550659179687,
+   "high": 196.69500732421875,
+   "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY). revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46. A breakout near its 55\u2011day high on 1.3x volume fits a momentum play; despite flat revenue, the company boasts a high net margin (38%) and moderate valuation (P/E 21). Upcoming earnings on 2027-02-09 could sustain the rally, while a significant earnings miss would undermine the setup."
   }
  },
  "trades": [
@@ -50,6 +74,30 @@
    "shares": 80,
    "price": 79.48,
    "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +25% (+30% vs SPY). revenue growth +5% (last fiscal year), net margin 10%, P/E 17, P/S 1.8, debt/equity 0.86. Pullback in an uptrend; RSI 40 and price still above 200\u2011day average, indicating strength. Fundamentals are attractive: 5% revenue growth, 10% margin, low P/E 17 and modest P/S 1.8. Earnings on 2027-02-03 could validate the trend."
+  },
+  {
+   "date": "2026-12-11",
+   "side": "BUY",
+   "sym": "ACGL",
+   "shares": 62,
+   "price": 102.48,
+   "reason": "pullback in an uptrend: RSI 29, above the 200-day average, still near the 50-day, 3-month return +6% (+14% vs SPY). revenue growth +14% (last fiscal year), net margin 22%, P/E 8, P/S 1.7. Strong revenue growth (+14%) and high net margin (22%) with a cheap P/E of 8 make the pullback setup attractive; the RSI 29 suggests oversold conditions and the uptrend remains intact. Positive fundamentals align with the technical pullback, and upcoming earnings on 2027-02-08 could confirm momentum. A miss on earnings or a downgrade would invalidate the trade."
+  },
+  {
+   "date": "2026-12-11",
+   "side": "BUY",
+   "sym": "MDT",
+   "shares": 71,
+   "price": 89.73,
+   "reason": "pullback in an uptrend: RSI 19, above the 200-day average, still near the 50-day, 3-month return -1% (+7% vs SPY). revenue growth +8% (last fiscal year), net margin 13%, P/E 23, P/S 3.0, debt/equity 0.47. The pullback with RSI 19 indicates oversold pressure in an overall uptrend; Medtronic\u2019s solid 8% revenue growth, decent margin (13%) and reasonable valuation (P/E 23) support a rebound. Earnings on 2027-02-23 will be a catalyst\u2014weak guidance would flip the thesis."
+  },
+  {
+   "date": "2026-12-11",
+   "side": "BUY",
+   "sym": "PTC",
+   "shares": 32,
+   "price": 196.4,
+   "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY). revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46. A breakout near its 55\u2011day high on 1.3x volume fits a momentum play; despite flat revenue, the company boasts a high net margin (38%) and moderate valuation (P/E 21). Upcoming earnings on 2027-02-09 could sustain the rally, while a significant earnings miss would undermine the setup."
   }
  ],
  "equity": [
@@ -60,6 +108,10 @@
   {
    "d": "2026-12-10",
    "eq": 99808.36
+  },
+  {
+   "d": "2026-12-11",
+   "eq": 99893.76
   }
  ],
  "bench": [
@@ -70,40 +122,54 @@
   {
    "d": "2026-12-10",
    "c": 703.5
+  },
+  {
+   "d": "2026-12-11",
+   "c": 705.29
   }
  ],
  "start_date": "2026-12-09",
- "last_run": "2026-12-10",
+ "last_run": "2026-12-11",
  "pending": [
   {
-   "side": "BUY",
+   "side": "SELL",
    "sym": "ACGL",
-   "reason": "pullback in an uptrend: RSI 29, above the 200-day average, still near the 50-day, 3-month return +6% (+14% vs SPY). revenue growth +14% (last fiscal year), net margin 22%, P/E 8, P/S 1.7. Strong revenue growth (+14%) and high net margin (22%) with a cheap P/E of 8 make the pullback setup attractive; the RSI 29 suggests oversold conditions and the uptrend remains intact. Positive fundamentals align with the technical pullback, and upcoming earnings on 2027-02-08 could confirm momentum. A miss on earnings or a downgrade would invalidate the trade.",
-   "setup": "pullback in an uptrend: RSI 29, above the 200-day average, still near the 50-day, 3-month return +6% (+14% vs SPY)",
-   "fund": "revenue growth +14% (last fiscal year), net margin 22%, P/E 8, P/S 1.7",
-   "thesis": "Strong revenue growth (+14%) and high net margin (22%) with a cheap P/E of 8 make the pullback setup attractive; the RSI 29 suggests oversold conditions and the uptrend remains intact. Positive fundamentals align with the technical pullback, and upcoming earnings on 2027-02-08 could confirm momentum. A miss on earnings or a downgrade would invalidate the trade.",
-   "px": 102.33000183105469,
-   "queued": "2026-12-10"
+   "reason": "closed more than 2% under the 50-day average, trend broken"
   },
   {
-   "side": "BUY",
+   "side": "SELL",
    "sym": "MDT",
-   "reason": "pullback in an uptrend: RSI 19, above the 200-day average, still near the 50-day, 3-month return -1% (+7% vs SPY). revenue growth +8% (last fiscal year), net margin 13%, P/E 23, P/S 3.0, debt/equity 0.47. The pullback with RSI 19 indicates oversold pressure in an overall uptrend; Medtronic\u2019s solid 8% revenue growth, decent margin (13%) and reasonable valuation (P/E 23) support a rebound. Earnings on 2027-02-23 will be a catalyst\u2014weak guidance would flip the thesis.",
-   "setup": "pullback in an uptrend: RSI 19, above the 200-day average, still near the 50-day, 3-month return -1% (+7% vs SPY)",
-   "fund": "revenue growth +8% (last fiscal year), net margin 13%, P/E 23, P/S 3.0, debt/equity 0.47",
-   "thesis": "The pullback with RSI 19 indicates oversold pressure in an overall uptrend; Medtronic\u2019s solid 8% revenue growth, decent margin (13%) and reasonable valuation (P/E 23) support a rebound. Earnings on 2027-02-23 will be a catalyst\u2014weak guidance would flip the thesis.",
-   "px": 89.86000061035156,
-   "queued": "2026-12-10"
+   "reason": "closed more than 2% under the 50-day average, trend broken"
   },
   {
    "side": "BUY",
-   "sym": "PTC",
-   "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY). revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46. A breakout near its 55\u2011day high on 1.3x volume fits a momentum play; despite flat revenue, the company boasts a high net margin (38%) and moderate valuation (P/E 21). Upcoming earnings on 2027-02-09 could sustain the rally, while a significant earnings miss would undermine the setup.",
-   "setup": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY)",
-   "fund": "revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46",
-   "thesis": "A breakout near its 55\u2011day high on 1.3x volume fits a momentum play; despite flat revenue, the company boasts a high net margin (38%) and moderate valuation (P/E 21). Upcoming earnings on 2027-02-09 could sustain the rally, while a significant earnings miss would undermine the setup.",
-   "px": 196.17999267578125,
-   "queued": "2026-12-10"
+   "sym": "COST",
+   "reason": "pullback in an uptrend: RSI 30, above the 200-day average, still near the 50-day, 3-month return +14% (+21% vs SPY). revenue growth +8% (last fiscal year), net margin 3%, P/E 50, P/S 1.7, debt/equity 0.18. Pullback in a strong uptrend with RSI near oversold and price still above the 200\u2011day line; solid fundamentals with 8% revenue growth, low debt and healthy margins support the technical upside. Recent news is neutral to positive and earnings are due 2027-03-04, which could add momentum if beat expectations.",
+   "setup": "pullback in an uptrend: RSI 30, above the 200-day average, still near the 50-day, 3-month return +14% (+21% vs SPY)",
+   "fund": "revenue growth +8% (last fiscal year), net margin 3%, P/E 50, P/S 1.7, debt/equity 0.18",
+   "thesis": "Pullback in a strong uptrend with RSI near oversold and price still above the 200\u2011day line; solid fundamentals with 8% revenue growth, low debt and healthy margins support the technical upside. Recent news is neutral to positive and earnings are due 2027-03-04, which could add momentum if beat expectations.",
+   "px": 1048.8800048828125,
+   "queued": "2026-12-11"
+  },
+  {
+   "side": "BUY",
+   "sym": "WMT",
+   "reason": "pullback in an uptrend: RSI 39, above the 200-day average, still near the 50-day, 3-month return +14% (+21% vs SPY). revenue growth +5% (last fiscal year), net margin 3%, P/E 45, P/S 1.4, debt/equity 0.38. Pullback in an uptrend, RSI 39 and price above long\u2011term averages; fundamentals show steady 5% revenue growth, decent margins and low leverage, aligning with the technical setup. News is generally neutral/positive and earnings on 2027-02-18 could confirm the trend.",
+   "setup": "pullback in an uptrend: RSI 39, above the 200-day average, still near the 50-day, 3-month return +14% (+21% vs SPY)",
+   "fund": "revenue growth +5% (last fiscal year), net margin 3%, P/E 45, P/S 1.4, debt/equity 0.38",
+   "thesis": "Pullback in an uptrend, RSI 39 and price above long\u2011term averages; fundamentals show steady 5% revenue growth, decent margins and low leverage, aligning with the technical setup. News is generally neutral/positive and earnings on 2027-02-18 could confirm the trend.",
+   "px": 124.16999816894531,
+   "queued": "2026-12-11"
+  },
+  {
+   "side": "BUY",
+   "sym": "LYV",
+   "reason": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +14% (+22% vs SPY). revenue growth +9% (last fiscal year), net margin 2%, P/E 93, P/S 1.8, debt/equity 3.76. Breakout near 55\u2011day high on 1.6x volume and 14% 3\u2011month outperformance; revenue growth of 9% and modest margins back the price action despite a high P/E. No adverse headlines; earnings on 2027-02-18 will be a catalyst.",
+   "setup": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +14% (+22% vs SPY)",
+   "fund": "revenue growth +9% (last fiscal year), net margin 2%, P/E 93, P/S 1.8, debt/equity 3.76",
+   "thesis": "Breakout near 55\u2011day high on 1.6x volume and 14% 3\u2011month outperformance; revenue growth of 9% and modest margins back the price action despite a high P/E. No adverse headlines; earnings on 2027-02-18 will be a catalyst.",
+   "px": 195.92999267578125,
+   "queued": "2026-12-11"
   }
  ],
  "bench0": 724.75

@@ -1,5 +1,5 @@
 {
- "cash": 45274.43161437228,
+ "cash": 29563.35669760897,
  "positions": {
   "ACGL": {
    "shares": 75,
@@ -30,7 +30,7 @@
    "entry": 197.72752877807616,
    "entry_date": "2026-12-09",
    "stop": 181.90932647583008,
-   "high": 197.72752877807616,
+   "high": 199.89999389648438,
    "reason": "breakout: closed within 1% of its 55-day high on 1.5x average volume, 3-month return +17% (+22% vs SPY). revenue growth +43% (last fiscal year), net margin 27%, P/E 20, P/S 5.4, debt/equity 1.28. (rules only, no news review)"
   },
   "LH": {
@@ -49,13 +49,29 @@
    "high": 79.73999786376953,
    "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +25% (+30% vs SPY). revenue growth +5% (last fiscal year), net margin 10%, P/E 17, P/S 1.8, debt/equity 0.86. Pullback in an uptrend with RSI around 40 and price still above the 200\u2011day average matches its steady 25% 3\u2011month gain and attractive valuation (P/E\u202f17, P/S\u202f1.8). Revenue growth (+5%) and decent margins back the setup; a downgrade or a earnings surprise on Feb\u202f3\u202f2027 could turn it negative."
   },
-  "ADSK": {
-   "shares": 33,
-   "entry": 234.49425450134274,
-   "entry_date": "2026-12-10",
-   "stop": 215.73471414123532,
-   "high": 237.17999267578125,
-   "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +12% (+17% vs SPY). revenue growth +18% (last fiscal year), net margin 16%, P/E 44, P/S 6.9, debt/equity 0.91. Pullback in an uptrend with RSI ~40 and price near the 50\u2011day average fits its robust 12% 3\u2011month outperformance and strong top\u2011line growth (+18%). Though P/E is high (44), the company\u2019s expanding margins and solid cash flow support the trade. A disappointing Feb\u202f25\u202f2027 earnings or a major analyst downgrade would undermine the thesis."
+  "PTC": {
+   "shares": 40,
+   "entry": 196.3961969451904,
+   "entry_date": "2026-12-11",
+   "stop": 180.68450118957517,
+   "high": 196.69500732421875,
+   "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY). revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46. The stock broke out near its 55\u2011day high on strong volume, confirming bullish momentum. Fundamentals show solid profitability (38% net margin) and a reasonable P/E of 21 despite flat revenue, and the pending Schneider Electric merger could add upside. A miss on the Feb\u202f9 earnings or a merger collapse would invalidate the trade."
+  },
+  "MDT": {
+   "shares": 87,
+   "entry": 89.72963938903807,
+   "entry_date": "2026-12-11",
+   "stop": 84.18482666015625,
+   "high": 93.5386962890625,
+   "reason": "pullback in an uptrend: RSI 19, above the 200-day average, still near the 50-day, 3-month return -1% (+7% vs SPY). revenue growth +8% (last fiscal year), net margin 13%, P/E 23, P/S 3.0, debt/equity 0.47. MDT is pulling back in a longer\u2011term uptrend with an RSI of 19, suggesting oversold conditions near the 200\u2011day average. Revenue growth of 8% and a healthy 13% margin support the technical view. A disappointing earnings beat on Feb\u202f23 or a downgrade would prove the setup wrong."
+  },
+  "EG": {
+   "shares": 19,
+   "entry": 400.4600575561523,
+   "entry_date": "2026-12-11",
+   "stop": 368.4232529516602,
+   "high": 401.0950012207031,
+   "reason": "pullback in an uptrend: RSI 31, above the 200-day average, still near the 50-day, 3-month return +8% (+16% vs SPY). revenue growth +1% (last fiscal year), net margin 9%, P/E 9, P/S 0.9. EG is in a modest pullback with RSI 31 and still above its 200\u2011day average, while its low P/E of 9 and positive net margin indicate value. Revenue is modestly growing (+1%) and the stock appears undervalued per the Yahoo Finance note. A sharp earnings miss on Feb\u202f3 or a negative news event would negate the thesis."
   }
  },
  "trades": [
@@ -150,6 +166,40 @@
    "shares": 33,
    "price": 234.49,
    "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +12% (+17% vs SPY). revenue growth +18% (last fiscal year), net margin 16%, P/E 44, P/S 6.9, debt/equity 0.91. Pullback in an uptrend with RSI ~40 and price near the 50\u2011day average fits its robust 12% 3\u2011month outperformance and strong top\u2011line growth (+18%). Though P/E is high (44), the company\u2019s expanding margins and solid cash flow support the trade. A disappointing Feb\u202f25\u202f2027 earnings or a major analyst downgrade would undermine the thesis."
+  },
+  {
+   "date": "2026-12-11",
+   "side": "SELL",
+   "sym": "ADSK",
+   "shares": 33,
+   "price": 229.09,
+   "reason": "closed more than 2% under the 50-day average, trend broken",
+   "pl": -178.32,
+   "pl_pct": -0.023
+  },
+  {
+   "date": "2026-12-11",
+   "side": "BUY",
+   "sym": "PTC",
+   "shares": 40,
+   "price": 196.4,
+   "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY). revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46. The stock broke out near its 55\u2011day high on strong volume, confirming bullish momentum. Fundamentals show solid profitability (38% net margin) and a reasonable P/E of 21 despite flat revenue, and the pending Schneider Electric merger could add upside. A miss on the Feb\u202f9 earnings or a merger collapse would invalidate the trade."
+  },
+  {
+   "date": "2026-12-11",
+   "side": "BUY",
+   "sym": "MDT",
+   "shares": 87,
+   "price": 89.73,
+   "reason": "pullback in an uptrend: RSI 19, above the 200-day average, still near the 50-day, 3-month return -1% (+7% vs SPY). revenue growth +8% (last fiscal year), net margin 13%, P/E 23, P/S 3.0, debt/equity 0.47. MDT is pulling back in a longer\u2011term uptrend with an RSI of 19, suggesting oversold conditions near the 200\u2011day average. Revenue growth of 8% and a healthy 13% margin support the technical view. A disappointing earnings beat on Feb\u202f23 or a downgrade would prove the setup wrong."
+  },
+  {
+   "date": "2026-12-11",
+   "side": "BUY",
+   "sym": "EG",
+   "shares": 19,
+   "price": 400.46,
+   "reason": "pullback in an uptrend: RSI 31, above the 200-day average, still near the 50-day, 3-month return +8% (+16% vs SPY). revenue growth +1% (last fiscal year), net margin 9%, P/E 9, P/S 0.9. EG is in a modest pullback with RSI 31 and still above its 200\u2011day average, while its low P/E of 9 and positive net margin indicate value. Revenue is modestly growing (+1%) and the stock appears undervalued per the Yahoo Finance note. A sharp earnings miss on Feb\u202f3 or a negative news event would negate the thesis."
   }
  ],
  "equity": [
@@ -168,6 +218,10 @@
   {
    "d": "2026-12-10",
    "eq": 98496.65
+  },
+  {
+   "d": "2026-12-11",
+   "eq": 98303.24
   }
  ],
  "bench": [
@@ -186,45 +240,39 @@
   {
    "d": "2026-12-10",
    "c": 703.5
+  },
+  {
+   "d": "2026-12-11",
+   "c": 705.29
   }
  ],
  "start_date": "2026-12-07",
- "last_run": "2026-12-10",
+ "last_run": "2026-12-11",
  "pending": [
   {
    "side": "SELL",
-   "sym": "ADSK",
+   "sym": "ACGL",
+   "reason": "closed more than 2% under the 50-day average, trend broken"
+  },
+  {
+   "side": "SELL",
+   "sym": "MDT",
+   "reason": "closed more than 2% under the 50-day average, trend broken"
+  },
+  {
+   "side": "SELL",
+   "sym": "EG",
    "reason": "closed more than 2% under the 50-day average, trend broken"
   },
   {
    "side": "BUY",
-   "sym": "PTC",
-   "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY). revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46. The stock broke out near its 55\u2011day high on strong volume, confirming bullish momentum. Fundamentals show solid profitability (38% net margin) and a reasonable P/E of 21 despite flat revenue, and the pending Schneider Electric merger could add upside. A miss on the Feb\u202f9 earnings or a merger collapse would invalidate the trade.",
-   "setup": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY)",
-   "fund": "revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46",
-   "thesis": "The stock broke out near its 55\u2011day high on strong volume, confirming bullish momentum. Fundamentals show solid profitability (38% net margin) and a reasonable P/E of 21 despite flat revenue, and the pending Schneider Electric merger could add upside. A miss on the Feb\u202f9 earnings or a merger collapse would invalidate the trade.",
-   "px": 196.17999267578125,
-   "queued": "2026-12-10"
-  },
-  {
-   "side": "BUY",
-   "sym": "MDT",
-   "reason": "pullback in an uptrend: RSI 19, above the 200-day average, still near the 50-day, 3-month return -1% (+7% vs SPY). revenue growth +8% (last fiscal year), net margin 13%, P/E 23, P/S 3.0, debt/equity 0.47. MDT is pulling back in a longer\u2011term uptrend with an RSI of 19, suggesting oversold conditions near the 200\u2011day average. Revenue growth of 8% and a healthy 13% margin support the technical view. A disappointing earnings beat on Feb\u202f23 or a downgrade would prove the setup wrong.",
-   "setup": "pullback in an uptrend: RSI 19, above the 200-day average, still near the 50-day, 3-month return -1% (+7% vs SPY)",
-   "fund": "revenue growth +8% (last fiscal year), net margin 13%, P/E 23, P/S 3.0, debt/equity 0.47",
-   "thesis": "MDT is pulling back in a longer\u2011term uptrend with an RSI of 19, suggesting oversold conditions near the 200\u2011day average. Revenue growth of 8% and a healthy 13% margin support the technical view. A disappointing earnings beat on Feb\u202f23 or a downgrade would prove the setup wrong.",
-   "px": 89.86000061035156,
-   "queued": "2026-12-10"
-  },
-  {
-   "side": "BUY",
-   "sym": "EG",
-   "reason": "pullback in an uptrend: RSI 31, above the 200-day average, still near the 50-day, 3-month return +8% (+16% vs SPY). revenue growth +1% (last fiscal year), net margin 9%, P/E 9, P/S 0.9. EG is in a modest pullback with RSI 31 and still above its 200\u2011day average, while its low P/E of 9 and positive net margin indicate value. Revenue is modestly growing (+1%) and the stock appears undervalued per the Yahoo Finance note. A sharp earnings miss on Feb\u202f3 or a negative news event would negate the thesis.",
-   "setup": "pullback in an uptrend: RSI 31, above the 200-day average, still near the 50-day, 3-month return +8% (+16% vs SPY)",
-   "fund": "revenue growth +1% (last fiscal year), net margin 9%, P/E 9, P/S 0.9",
-   "thesis": "EG is in a modest pullback with RSI 31 and still above its 200\u2011day average, while its low P/E of 9 and positive net margin indicate value. Revenue is modestly growing (+1%) and the stock appears undervalued per the Yahoo Finance note. A sharp earnings miss on Feb\u202f3 or a negative news event would negate the thesis.",
-   "px": 402.44000244140625,
-   "queued": "2026-12-10"
+   "sym": "WRB",
+   "reason": "pullback in an uptrend: RSI 25, above the 200-day average, still near the 50-day, 3-month return +3% (+11% vs SPY). revenue growth +8% (last fiscal year), net margin 12%, P/E 15, P/S 1.9. The stock is in a pullback within an uptrend with RSI 25, still above its 200\u2011day average, offering upside potential. Fundamentals are solid: 8% revenue growth, 12% net margin, P/E 15 and modest debt, aligning with the technical setup. A break above recent highs after earnings on 2027-01-25 would confirm the trade; a weak earnings beat or a sharp drop would invalidate it.",
+   "setup": "pullback in an uptrend: RSI 25, above the 200-day average, still near the 50-day, 3-month return +3% (+11% vs SPY)",
+   "fund": "revenue growth +8% (last fiscal year), net margin 12%, P/E 15, P/S 1.9",
+   "thesis": "The stock is in a pullback within an uptrend with RSI 25, still above its 200\u2011day average, offering upside potential. Fundamentals are solid: 8% revenue growth, 12% net margin, P/E 15 and modest debt, aligning with the technical setup. A break above recent highs after earnings on 2027-01-25 would confirm the trade; a weak earnings beat or a sharp drop would invalidate it.",
+   "px": 73.27999877929688,
+   "queued": "2026-12-11"
   }
  ],
  "bench0": 721.1900024414062
