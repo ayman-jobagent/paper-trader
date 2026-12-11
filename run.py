@@ -61,6 +61,7 @@ def compose(today,sm,notes,journal_url):
     return "\n\n".join(out)
 
 BOOK2_FILE="state10.json"; BOOK2_STOP=0.10
+BOOK3_FILE="state_trend.json"
 BOOK2_POS=0.064   # same dollar risk as the main book: 8% of equity x 8% stop, at a 10% stop = 6.4% of equity
 def block2(n):
     k=n["kind"]; sym=E(n["sym"])
@@ -119,6 +120,22 @@ def main():
             print("10% book failed",type(e).__name__,e)
         finally:
             ledger.FILE="state.json"
+    # third book: the 200-day trend rule (stocks and crypto, top 3 by 6-month momentum)
+    notes3=[]
+    try:
+        import trend
+        ledger.FILE=BOOK3_FILE
+        s3=ledger.load()
+        if s3.get("last_run")!=today:
+            px3=data.fetch_all(trend.UNIVERSE,rng="2y")
+            notes3=trend.step(s3,px3,today)
+            ledger.mark(s3,today,{k:v[-1]["c"] for k,v in px3.items()},spy[-1]["c"])
+            s3["last_run"]=today; ledger.save(s3)
+        print("trend book:",len(notes3),"fills,",len(s3.get("pending",[])),"queued")
+    except Exception as e:
+        print("trend book failed",type(e).__name__,e)
+    finally:
+        ledger.FILE="state.json"
     journal.main()
     tg(msg)
     if sm2 and (notes2 or dt.date.fromisoformat(today).weekday()==4):
