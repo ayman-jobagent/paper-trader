@@ -224,17 +224,31 @@
   },
   {
    "d": "2026-12-14",
-   "c": 708.27
+   "c": 708.93
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-14T16:16",
- "pending": [],
- "last_bar": 1797264300,
+ "last_run": "2026-12-14T16:26",
+ "pending": [
+  {
+   "sym": "VZ",
+   "stop": 48.10300064086914,
+   "reason": "Opening-range breakout: close 48.67 above the 30-minute high 48.64, above VWAP 48.62, volume 3.4x the day's average, SPY above its VWAP. Stop at the range low 48.10, target 2R, flat by 15:50 ET"
+  },
+  {
+   "sym": "PLD",
+   "stop": 125.83999633789062,
+   "reason": "Opening-range breakout: close 127.42 above the 30-minute high 127.04, above VWAP 126.96, volume 1.5x the day's average, SPY above its VWAP. Stop at the range low 125.84, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797264900,
  "day": "2026-12-14",
  "day_start_eq": 99425.38589632418,
- "entries_today": 0,
- "traded_today": [],
+ "entries_today": 2,
+ "traded_today": [
+  "VZ",
+  "PLD"
+ ],
  "halted": false,
  "label": "delayed free data",
  "bench0": 722.7899780273438,
