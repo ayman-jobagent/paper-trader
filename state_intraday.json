@@ -199,6 +199,10 @@
   {
    "d": "2026-12-11",
    "eq": 99425.39
+  },
+  {
+   "d": "2026-12-14",
+   "eq": 99425.39
   }
  ],
  "bench": [
@@ -217,41 +221,20 @@
   {
    "d": "2026-12-11",
    "c": 705.36
+  },
+  {
+   "d": "2026-12-14",
+   "c": 708.48
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-11T21:09",
+ "last_run": "2026-12-14T15:56",
  "pending": [],
- "last_bar": 1797022800,
- "day": "2026-12-11",
- "day_start_eq": 100006.68981266023,
- "entries_today": 4,
- "traded_today": [
-  "REGN",
-  "T",
-  "PLD",
-  "UNP",
-  "ISRG",
-  "AMAT",
-  "JNJ",
-  "MDT",
-  "BKNG",
-  "HON",
-  "QCOM",
-  "LLY",
-  "LOW",
-  "NVDA",
-  "GS",
-  "GILD",
-  "AMGN",
-  "RTX",
-  "ANET",
-  "NFLX",
-  "BAC",
-  "ABT",
-  "GE",
-  "LRCX"
- ],
+ "last_bar": 1797263100,
+ "day": "2026-12-14",
+ "day_start_eq": 99425.38589632418,
+ "entries_today": 0,
+ "traded_today": [],
  "halted": false,
  "label": "delayed free data",
  "bench0": 722.7899780273438,
