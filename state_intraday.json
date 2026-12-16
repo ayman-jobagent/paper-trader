@@ -1,5 +1,5 @@
 {
- "cash": 20714.191359062228,
+ "cash": 981.4532709884988,
  "positions": {
   "MA": {
    "shares": 30,
@@ -44,6 +44,17 @@
    "high": 291.6363462219238,
    "reason": "Opening-range breakout: close 291.35 above the 30-minute high 290.77, above VWAP 289.78, volume 2.5x the day's average, SPY above its VWAP. Stop at the range low 288.09, target 2R, flat by 15:50 ET",
    "cost": 19832.27154309082
+  },
+  "PEP": {
+   "shares": 145,
+   "entry": 136.08095233154296,
+   "entry_date": "2026-12-16",
+   "entry_ts": 1797447900,
+   "stop": 134.4250030517578,
+   "target": 139.39285089111326,
+   "high": 136.08095233154296,
+   "reason": "Opening-range breakout: close 135.96 above the 30-minute high 135.49, above VWAP 135.53, volume 1.9x the day's average, SPY above its VWAP. Stop at the range low 134.43, target 2R, flat by 15:50 ET",
+   "cost": 19732.73808807373
   }
  },
  "trades": [
@@ -306,6 +317,16 @@
    "price": 291.64,
    "fee": 1.0,
    "reason": "Opening-range breakout: close 291.35 above the 30-minute high 290.77, above VWAP 289.78, volume 2.5x the day's average, SPY above its VWAP. Stop at the range low 288.09, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-16",
+   "time": "14:05",
+   "side": "BUY",
+   "sym": "PEP",
+   "shares": 145,
+   "price": 136.08,
+   "fee": 1.0,
+   "reason": "Opening-range breakout: close 135.96 above the 30-minute high 135.49, above VWAP 135.53, volume 1.9x the day's average, SPY above its VWAP. Stop at the range low 134.43, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -335,7 +356,7 @@
   },
   {
    "d": "2026-12-16",
-   "eq": 99337.91
+   "eq": 99263.49
   }
  ],
  "bench": [
@@ -365,19 +386,13 @@
   },
   {
    "d": "2026-12-16",
-   "c": 697.47
+   "c": 697.55
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-16T19:04",
- "pending": [
-  {
-   "sym": "NFLX",
-   "stop": 58.529998779296875,
-   "reason": "Opening-range breakout: close 59.65 above the 30-minute high 59.55, above VWAP 59.10, volume 4.5x the day's average, SPY above its VWAP. Stop at the range low 58.53, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1797447300,
+ "last_run": "2026-12-16T19:14",
+ "pending": [],
+ "last_bar": 1797447900,
  "day": "2026-12-16",
  "day_start_eq": 99211.10698934176,
  "entries_today": 5,
@@ -395,7 +410,8 @@
   "SYK",
   "AMGN",
   "JPM",
-  "NFLX"
+  "NFLX",
+  "PEP"
  ],
  "halted": false,
  "label": "delayed free data",
