@@ -20,6 +20,8 @@ ENTRY_RULE=None   # test hook: backtests swap in a random rule to measure the ed
 FILE=os.environ.get("INTRADAY_FILE","state_intraday.json")
 DRY=bool(os.environ.get("DRYRUN"))
 START=100000.0; SLIP=0.001; RISK_PCT=0.005; MAX_NOTIONAL=0.20; MAX_OPEN=5; MAX_ENTRIES=8
+STOP_SLIP=0.0025   # a triggered stop is a market order, so it fills worse than the trigger
+COMM_MIN=1.0; COMM_SHARE=0.005; SEC_FEE=0.0000278; TAF=0.000166; TAF_MAX=7.27   # same cost model as the swing books
 DAY_LOSS_HALT=0.015; OR_END=(10,0); LAST_ENTRY=(15,25); FLAT=(15,50); MAX_STOP_PCT=0.015; TARGET_R=2.0
 UNIVERSE=data.FALLBACK[:90]
 E=html.escape
@@ -30,6 +32,11 @@ def load():
                 last_bar=0,day=None,day_start_eq=START,entries_today=0,traded_today=[],halted=False,label="delayed free data")
 def save(s):
     if not DRY: json.dump(s,open(FILE,"w"),indent=1)
+
+def fees(shares,proceeds,is_sell):
+    c=max(COMM_MIN,shares*COMM_SHARE)
+    if is_sell: c+=proceeds*SEC_FEE+min(TAF_MAX,shares*TAF)
+    return round(c,2)
 
 def bars5(sym):
     raw=data._get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(sym)}?range=5d&interval=5m")
@@ -72,16 +79,18 @@ def fill_buy(s,sym,bar,sig,day,notes):
     eq=equity(s,{})
     sh=int(min(eq*RISK_PCT/risk, eq*MAX_NOTIONAL/px, s["cash"]/px))
     if sh<1 or len(s["positions"])>=MAX_OPEN: return False
-    s["cash"]-=sh*px
-    p=dict(shares=sh,entry=px,entry_date=day,entry_ts=bar["ts"],stop=stop,target=px+TARGET_R*risk,high=px,reason=sig["reason"])
+    cost=sh*px+fees(sh,0,False)
+    if cost>s["cash"]: return False
+    s["cash"]-=cost
+    p=dict(shares=sh,entry=px,entry_date=day,entry_ts=bar["ts"],stop=stop,target=px+TARGET_R*risk,high=px,reason=sig["reason"],cost=cost)
     s["positions"][sym]=p
-    s["trades"].append(dict(date=day,time=dt.datetime.fromtimestamp(bar["ts"],NY).strftime("%H:%M"),side="BUY",sym=sym,shares=sh,price=round(px,2),reason=sig["reason"]))
+    s["trades"].append(dict(date=day,time=dt.datetime.fromtimestamp(bar["ts"],NY).strftime("%H:%M"),side="BUY",sym=sym,shares=sh,price=round(px,2),fee=round(cost-sh*px,2),reason=sig["reason"]))
     notes.append(dict(kind="BUY",sym=sym,px=px,shares=sh,stop=stop,target=p["target"],why=sig["reason"]))
     return True
 
 def fill_sell(s,sym,price,bar,day,why,notes):
-    p=s["positions"].pop(sym); px=price*(1-SLIP); pr=p["shares"]*px; s["cash"]+=pr; pl=pr-p["shares"]*p["entry"]
-    s["trades"].append(dict(date=day,time=dt.datetime.fromtimestamp(bar["ts"],NY).strftime("%H:%M"),side="SELL",sym=sym,shares=p["shares"],price=round(px,2),reason=why,pl=round(pl,2),pl_pct=round(px/p["entry"]-1,4)))
+    p=s["positions"].pop(sym); px=price*(1-SLIP); pr=p["shares"]*px; fee=fees(p["shares"],pr,True); s["cash"]+=pr-fee; pl=pr-fee-p.get("cost",p["shares"]*p["entry"])
+    s["trades"].append(dict(date=day,time=dt.datetime.fromtimestamp(bar["ts"],NY).strftime("%H:%M"),side="SELL",sym=sym,shares=p["shares"],price=round(px,2),fee=fee,reason=why,pl=round(pl,2),pl_pct=round(px/p["entry"]-1,4)))
     notes.append(dict(kind="SELL",sym=sym,px=px,pl=pl,why=why,pct=px/p["entry"]-1))
 
 def mark(s,day,last,spy_d):
@@ -163,7 +172,7 @@ def process_day(s,day,px,notes,done):
                 if not b: continue
                 p=s["positions"][sym]
                 if h>=FLATT: fill_sell(s,sym,b["o"],b,day,"Flat before the close (no overnight risk in this book)",notes); continue
-                if b["l"]<=p["stop"]: fill_sell(s,sym,min(b["o"],p["stop"]),b,day,f"Stopped out at the opening-range low ({p['stop']:.2f})",notes)
+                if b["l"]<=p["stop"]: fill_sell(s,sym,max(b["l"],min(b["o"],p["stop"])*(1-STOP_SLIP)),b,day,f"Stopped out at the opening-range low ({p['stop']:.2f})",notes)
                 elif b["h"]>=p["target"]: fill_sell(s,sym,max(b["o"],p["target"]),b,day,f"Hit the 2R target ({p['target']:.2f})",notes)
         for sym in px:
             b=byday[sym].get(t)
