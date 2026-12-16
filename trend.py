@@ -82,11 +82,11 @@ def step(s,px,today):
 if __name__=="__main__":
     import json, os
     px=data.fetch_all(UNIVERSE,rng="2y")
-    today=px["SPY"][-1]["d"] if "SPY" in px else max(b[-1]["d"] for b in px.values())
+    spy=data.bars("SPY","1y"); assert spy, "no SPY data: refusing to write a benchmark"; today=spy[-1]["d"]
     s=ledger.load()
     if s.get("last_run")!=today:
         notes=step(s,px,today)
-        ledger.mark(s,today,{k:v[-1]["c"] for k,v in px.items()},px.get("SPY",list(px.values())[0])[-1]["c"])
+        ledger.mark(s,today,{k:v[-1]["c"] for k,v in px.items()},spy[-1]["c"])
         s["last_run"]=today; ledger.save(s)
     print(json.dumps(dict(today=today,summary=ledger.summary(s),pending=s["pending"],
                           positions={k:round(v["entry"],2) for k,v in s["positions"].items()}),indent=1,default=str))
