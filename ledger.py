@@ -1,6 +1,9 @@
 """Virtual portfolio. Pure bookkeeping: no network, no strategy. State lives in state.json."""
 import json, os
 START_CASH=100000.0; SLIPPAGE=0.001   # 0.1% worse than the open on every fill
+STOP_SLIP=0.0025   # a triggered stop is a market order, so it fills worse than the trigger
+COMM_MIN=1.0; COMM_SHARE=0.005   # $1 minimum, half a cent a share
+SEC_FEE=0.0000278; TAF=0.000166; TAF_MAX=7.27   # US regulatory fees, sells only
 FILE="state.json"
 
 def load():
@@ -9,20 +12,31 @@ def load():
 
 def save(s): json.dump(s,open(FILE,"w"),indent=1)
 
+def fees(shares,proceeds,is_sell):
+    c=max(COMM_MIN,shares*COMM_SHARE)
+    if is_sell: c+=proceeds*SEC_FEE+min(TAF_MAX,shares*TAF)
+    return round(c,2)
+
+def stop_fill(bar,stop):
+    """A triggered stop is a market order: the worse of the stop and the open, plus a penalty, never below the bar low."""
+    return max(bar["l"],min(bar["o"],stop)*(1-STOP_SLIP))
+
 def buy(s,sym,price,dollars,date,reason,stop_pct):
     px=price*(1+SLIPPAGE); sh=int(dollars//px)
-    if sh<1 or sh*px>s["cash"]: return False
-    s["cash"]-=sh*px
-    s["positions"][sym]=dict(shares=sh,entry=px,entry_date=date,stop=px*(1-stop_pct),high=px,reason=reason)
-    s["trades"].append(dict(date=date,side="BUY",sym=sym,shares=sh,price=round(px,2),reason=reason))
+    if sh<1: return False
+    cost=sh*px+fees(sh,0,False)
+    if cost>s["cash"]: return False
+    s["cash"]-=cost
+    s["positions"][sym]=dict(shares=sh,entry=px,entry_date=date,stop=px*(1-stop_pct),high=px,reason=reason,cost=cost)
+    s["trades"].append(dict(date=date,side="BUY",sym=sym,shares=sh,price=round(px,2),fee=round(cost-sh*px,2),reason=reason))
     return True
 
 def sell(s,sym,price,date,reason):
     p=s["positions"].pop(sym,None)
     if not p: return None
-    px=price*(1-SLIPPAGE); proceeds=p["shares"]*px; s["cash"]+=proceeds
-    pl=proceeds-p["shares"]*p["entry"]
-    s["trades"].append(dict(date=date,side="SELL",sym=sym,shares=p["shares"],price=round(px,2),reason=reason,pl=round(pl,2),pl_pct=round(px/p["entry"]-1,4)))
+    px=price*(1-SLIPPAGE); proceeds=p["shares"]*px; fee=fees(p["shares"],proceeds,True); s["cash"]+=proceeds-fee
+    pl=proceeds-fee-p.get("cost",p["shares"]*p["entry"])
+    s["trades"].append(dict(date=date,side="SELL",sym=sym,shares=p["shares"],price=round(px,2),fee=fee,reason=reason,pl=round(pl,2),pl_pct=round(px/p["entry"]-1,4)))
     return pl
 
 def equity(s,last):
