@@ -1,14 +1,36 @@
 """Third paper book: the 200-day trend rule.
 
 Hold only while the daily close is above the 200-day simple moving average, exit on the first close
-below it, and pick from a fixed shortlist by 6-month total return, top 3, one third of equity each.
+below it, and pick the top 3 by 6-month total return from a frozen universe (the 100 largest S&P 500
+names by market cap on 2026-12-16, plus BTC and ETH), one third of equity each.
 Stocks and crypto. Orders queue at a close and fill at the next run's close, one session later, the
 same lag the other two books use. The 200-day average doubles as the position's stop level.
 """
 import datetime
 import data, ledger
 
-UNIVERSE=["AAPL","MSFT","NVDA","AMZN","GOOGL","META","JPM","XOM","JNJ","WMT","BTC-USD","ETH-USD"]
+# Universe rule, frozen 2026-12-16: the 100 largest S&P 500 companies by market cap on that date,
+# plus BTC and ETH (both already sit inside that top 100). The freeze is deliberate: the list is not
+# re-picked, not ranked on returns, and must not be edited without recording the date and the reason.
+TREND_UNIVERSE=[
+ "AAPL", "GOOGL", "GOOG", "MSFT", "NVDA", "AMZN", "AVGO", "META",
+ "TSLA", "LLY", "BRK-B", "WMT", "MU", "BTC-USD", "V", "JPM",
+ "AMD", "JNJ", "XOM", "MA", "ABBV", "CSCO", "COST", "PLTR",
+ "PG", "KO", "CVX", "PANW", "ORCL", "GE", "MRK", "HD",
+ "BAC", "UNH", "INTC", "PM", "RTX", "CAT", "IBM", "AMGN",
+ "MS", "ANET", "TMO", "TXN", "CRWD", "NFLX", "AMAT", "LRCX",
+ "GS", "LIN", "WFC", "DIS", "MCD", "VZ", "GEV", "DELL",
+ "AXP", "GILD", "WELL", "PEP", "KLAC", "ABT", "APH", "C",
+ "NEE", "TMUS", "BLK", "UNP", "ETH-USD", "DE", "QCOM", "ADI",
+ "DHR", "SCHW", "APP", "T", "TJX", "PFE", "COP", "MRVL",
+ "ISRG", "LMT", "CB", "BX", "VRTX", "ACN", "IBKR", "FTNT",
+ "PGR", "STX", "WDC", "SPGI", "CRM", "MO", "PLD", "ETN",
+ "LOW", "MCK", "BA", "UBER"
+]
+# The original hand-picked twelve. Kept only as a labelled hindsight comparison: it was chosen by
+# hand, so it is hindsight by construction and nothing trades on it.
+HINDSIGHT_UNIVERSE=["AAPL","MSFT","NVDA","AMZN","GOOGL","META","JPM","XOM","JNJ","WMT","BTC-USD","ETH-USD"]
+UNIVERSE=TREND_UNIVERSE
 SLOTS=3
 SMA_N=200
 LOOKBACK_DAYS=182
@@ -53,6 +75,9 @@ def step(s,px,today):
 
     m=metrics(px)
     if not m: return notes
+    # hindsight comparison only: what the old hand-picked twelve would hold today. Nothing trades on it.
+    s["hindsight"]=dict(date=today,note="hand-picked twelve, hindsight by construction: kept only to show the difference",
+        picks=[dict(sym=k,ret6=round(m[k]["ret6"],4),above=m[k]["above"]) for k in sorted([x for x in HINDSIGHT_UNIVERSE if x in m],key=lambda k:-m[k]["ret6"])[:SLOTS]])
 
     for sym in list(s["positions"]):
         q=m.get(sym)
