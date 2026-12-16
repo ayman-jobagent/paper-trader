@@ -1,6 +1,6 @@
 """Builds docs/index.html (GitHub Pages) from the ledger files. One entry per trade, with its reason."""
 import json, os, html
-NOTES={"state_trend.json":"The rule: hold only while the daily close is above the 200-day simple moving average, exit on the first close below it, and pick the top 3 by 6-month price return from a fixed shortlist of 10 US stocks plus BTC and ETH. One third of equity per position. Orders queue at a close and fill at the next session's close, and the 200-day average is also the position's stop level.","state10.json":"The stop trails 10% under the running high: it starts 10% under the entry and only moves up, so it is a stop trigger distance rather than a loss cap. A gap can fill well below it."}
+NOTES={"state_trend.json":"The rule: hold only while the daily close is above the 200-day simple moving average, exit on the first close below it, and pick the top 3 by 6-month price return from a universe frozen on 2026-12-16: the 100 largest S&P 500 companies by market cap on that date, plus BTC and ETH. The list is not ranked on returns and is not re-picked. One third of equity per position. Orders queue at a close and fill at the next session's close, and the 200-day average is also the position's stop level.","state10.json":"The stop trails 10% under the running high: it starts 10% under the entry and only moves up, so it is a stop trigger distance rather than a loss cap. A gap can fill well below it."}
 BOOKS=[("Swing book (daily, main engine)","state.json"),("Swing book, 10% trailing stop (test, same rules, same dollar risk)","state10.json"),("Trend rule book (200-day average, top 3 by 6-month momentum)","state_trend.json"),("Intraday book (delayed free data, indicative only)","state_intraday.json")]
 START=100000.0
 def esc(x): return html.escape(str(x))
@@ -23,6 +23,9 @@ def book(title,f):
     eq=s["equity"][-1]["eq"] if s["equity"] else START; ret=eq/START-1
     spy=(s["bench"][-1]["c"]/s.get("bench0",s["bench"][0]["c"])-1) if s["bench"] else 0
     out=[f"<h2>{esc(title)}</h2>"]+([f'<p class=m>{esc(NOTES[f])}</p>'] if f in NOTES else [])+[f'<div class=k><b>${eq:,.0f}</b> equity<br><span class=m>{ret*100:+.2f}% since start</span></div><div class=k><b>{spy*100:+.2f}%</b> SPY<br><span class=m>same period</span></div><div class=k><b>{(str(round(wins/closed*100))+"%") if closed else "n/a"}</b> win rate<br><span class=m>{closed} closed trades</span></div><div class=k><b>{len(s["positions"])}</b> open positions</div>',curve(s["equity"],s["bench"])]
+    if f=="state_trend.json" and s.get("hindsight"):
+        h=s["hindsight"]; picks=", ".join(f'{p["sym"]} {p["ret6"]*100:+.1f}%' for p in h["picks"])
+        out.append(f'<p class=m>Hindsight comparison ({esc(h["date"])}): the original hand-picked twelve would hold {esc(picks)} today. Kept only to show the selection bias; it is not a book and nothing trades on it.</p>')
     if s["positions"]:
         out.append("<h3>Open positions</h3>")
         for sym,p in s["positions"].items():
@@ -41,5 +44,5 @@ def main():
     os.makedirs("docs",exist_ok=True)
     css="body{font:15px/1.45 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 14px;color:#222}.k{display:inline-block;margin:0 18px 8px 0}.k b{font-size:20px}.m{color:#666;font-size:13px}.e{border-top:1px solid #eee;padding:8px 0}h2{margin-top:34px}"
     body="".join(book(t,f) for t,f in BOOKS)
-    open("docs/index.html","w").write(f'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Paper trading journal</title><style>{css}</style><h1>Paper trading journal</h1><p class=m>Virtual money only. No real trades. Every entry shows the reason it was made. Results over a few weeks prove little.</p>{body}')
+    open("docs/index.html","w").write(f'<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Paper trading journal</title><style>{css}</style><h1>Paper trading journal</h1><p class=m>Virtual money only. No real trades. Every entry shows the reason it was made. Results over a few weeks prove little.</p><p class=m>Known bias: the two swing books screen the current S&amp;P 500 membership list, and free data cannot give point-in-time membership, so names that were later dropped from the index are missing. Read their results with that in mind.</p>{body}')
 if __name__=="__main__": main()
