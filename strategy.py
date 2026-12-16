@@ -77,12 +77,13 @@ def step(s,px,spy,today,stop_pct=None,pos_pct=None):
     for sym,p in list(s["positions"].items()):
         b=px.get(sym)
         if not b or b[-1]["d"]!=today: continue
-        bar=b[-1]; p["high"]=max(p["high"],bar["h"]); p["stop"]=max(p["stop"],p["high"]*(1-TRAIL))
-        if bar["l"]<=p["stop"]:
-            fill=min(bar["o"],p["stop"])
+        bar=b[-1]
+        if bar["l"]<=p["stop"]:   # test the stop as it stood at the open, before today's high can raise it
+            fill=ledger.stop_fill(bar,p["stop"])
             pl=ledger.sell(s,sym,fill,today,"stop hit (trailing 10% from the high, initial 8%)")
             notes.append(dict(kind="STOP",sym=sym,px=fill,why="stop hit",pl=pl))
         else:
+            p["high"]=max(p["high"],bar["h"]); p["stop"]=max(p["stop"],p["high"]*(1-TRAIL))
             de=days_to(sym); queued=False
             if de is not None and 0<de<=EARN_EXIT_DAYS:
                 s["pending"].append(dict(side="SELL",sym=sym,reason=f"earnings {earn[sym]}: selling before the report so the book is not exposed to the gap"))
