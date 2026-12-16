@@ -1,5 +1,5 @@
 {
- "cash": 37380.97962622069,
+ "cash": 55545.962892684925,
  "positions": {
   "BR": {
    "shares": 33,
@@ -29,25 +29,9 @@
    "shares": 32,
    "entry": 196.3961969451904,
    "entry_date": "2026-12-11",
-   "stop": 177.02550659179687,
-   "high": 196.69500732421875,
+   "stop": 177.25499725341797,
+   "high": 196.9499969482422,
    "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY). revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46. A breakout near its 55\u2011day high on 1.3x volume fits a momentum play; despite flat revenue, the company boasts a high net margin (38%) and moderate valuation (P/E 21). Upcoming earnings on 2027-02-09 could sustain the rally, while a significant earnings miss would undermine the setup."
-  },
-  "COST": {
-   "shares": 6,
-   "entry": 1048.7877302246093,
-   "entry_date": "2026-12-14",
-   "stop": 945.0,
-   "high": 1050.0,
-   "reason": "pullback in an uptrend: RSI 30, above the 200-day average, still near the 50-day, 3-month return +14% (+21% vs SPY). revenue growth +8% (last fiscal year), net margin 3%, P/E 50, P/S 1.7, debt/equity 0.18. Pullback in a strong uptrend with RSI near oversold and price still above the 200\u2011day line; solid fundamentals with 8% revenue growth, low debt and healthy margins support the technical upside. Recent news is neutral to positive and earnings are due 2027-03-04, which could add momentum if beat expectations."
-  },
-  "WMT": {
-   "shares": 51,
-   "entry": 124.62449999999998,
-   "entry_date": "2026-12-14",
-   "stop": 112.36499862670898,
-   "high": 124.8499984741211,
-   "reason": "pullback in an uptrend: RSI 39, above the 200-day average, still near the 50-day, 3-month return +14% (+21% vs SPY). revenue growth +5% (last fiscal year), net margin 3%, P/E 45, P/S 1.4, debt/equity 0.38. Pullback in an uptrend, RSI 39 and price above long\u2011term averages; fundamentals show steady 5% revenue growth, decent margins and low leverage, aligning with the technical setup. News is generally neutral/positive and earnings on 2027-02-18 could confirm the trend."
   },
   "LYV": {
    "shares": 32,
@@ -72,14 +56,6 @@
    "stop": 164.3759994506836,
    "high": 182.63999938964844,
    "reason": "pullback in an uptrend: RSI 37, above the 200-day average, still near the 50-day, 3-month return +18% (+26% vs SPY). revenue growth +8% (last fiscal year), net margin 27%, P/E 24, P/S 6.4, debt/equity 1.54. Pullback in an uptrend with RSI 37 and price above the 200\u2011day line; 3\u2011mo return +18% and strong fundamentals (8% revenue growth, 27% margin, P/E 24). Dividend\u2011growth narrative supports the trade; a miss on the Feb\u202f16\u202f2027 earnings would invalidate the setup."
-  },
-  "ACGL": {
-   "shares": 62,
-   "entry": 100.33023336029052,
-   "entry_date": "2026-12-15",
-   "stop": 90.4589126586914,
-   "high": 100.50990295410156,
-   "reason": "pullback in an uptrend: RSI 23, above the 200-day average, still near the 50-day, 3-month return +3% (+11% vs SPY). revenue growth +14% (last fiscal year), net margin 22%, P/E 7, P/S 1.6. RSI 23 pullback but still above the 200\u2011day average; modest 3\u2011mo gain (+3%) and attractive valuation (P/E 7, 14% revenue growth). The financial\u2011services niche and upcoming earnings on Feb\u202f8\u202f2027 offer upside if results hold."
   }
  },
  "trades": [
@@ -198,6 +174,39 @@
    "shares": 62,
    "price": 100.33,
    "reason": "pullback in an uptrend: RSI 23, above the 200-day average, still near the 50-day, 3-month return +3% (+11% vs SPY). revenue growth +14% (last fiscal year), net margin 22%, P/E 7, P/S 1.6. RSI 23 pullback but still above the 200\u2011day average; modest 3\u2011mo gain (+3%) and attractive valuation (P/E 7, 14% revenue growth). The financial\u2011services niche and upcoming earnings on Feb\u202f8\u202f2027 offer upside if results hold."
+  },
+  {
+   "date": "2026-12-16",
+   "side": "SELL",
+   "sym": "COST",
+   "shares": 6,
+   "price": 1000.48,
+   "fee": 1.17,
+   "reason": "closed more than 2% under the 50-day average, trend broken",
+   "pl": -291.03,
+   "pl_pct": -0.0461
+  },
+  {
+   "date": "2026-12-16",
+   "side": "SELL",
+   "sym": "WMT",
+   "shares": 51,
+   "price": 118.94,
+   "fee": 1.18,
+   "reason": "closed more than 2% under the 50-day average, trend broken",
+   "pl": -291.04,
+   "pl_pct": -0.0456
+  },
+  {
+   "date": "2026-12-16",
+   "side": "SELL",
+   "sym": "ACGL",
+   "shares": 62,
+   "price": 98.38,
+   "fee": 1.18,
+   "reason": "closed more than 2% under the 50-day average, trend broken",
+   "pl": -122.0,
+   "pl_pct": -0.0194
   }
  ],
  "equity": [
@@ -220,6 +229,10 @@
   {
    "d": "2026-12-15",
    "eq": 98660.71
+  },
+  {
+   "d": "2026-12-16",
+   "eq": 98597.89
   }
  ],
  "bench": [
@@ -242,25 +255,44 @@
   {
    "d": "2026-12-15",
    "c": 688.57
+  },
+  {
+   "d": "2026-12-16",
+   "c": 696.15
   }
  ],
  "start_date": "2026-12-09",
- "last_run": "2026-12-15",
+ "last_run": "2026-12-16",
  "pending": [
   {
-   "side": "SELL",
-   "sym": "COST",
-   "reason": "closed more than 2% under the 50-day average, trend broken"
-  },
-  {
-   "side": "SELL",
+   "side": "BUY",
    "sym": "WMT",
-   "reason": "closed more than 2% under the 50-day average, trend broken"
+   "reason": "pullback in an uptrend: RSI 14, above the 200-day average, still near the 50-day, 3-month return +12% (+21% vs SPY). revenue growth +5% (last fiscal year), net margin 3%, P/E 43, P/S 1.3, debt/equity 0.38. The stock is in a pullback within a clear uptrend, RSI low and price above both 200\u2011day and near the 50\u2011day moving average, offering upside potential. Fundamentals show modest revenue growth, decent margins and a reasonable P/S for a retailer, and the news is neutral without any red flags. A break above the recent high would confirm the trade; a sharp drop below the 50\u2011day line or a earnings miss on 2027\u201102\u201118 would invalidate it.",
+   "setup": "pullback in an uptrend: RSI 14, above the 200-day average, still near the 50-day, 3-month return +12% (+21% vs SPY)",
+   "fund": "revenue growth +5% (last fiscal year), net margin 3%, P/E 43, P/S 1.3, debt/equity 0.38",
+   "thesis": "The stock is in a pullback within a clear uptrend, RSI low and price above both 200\u2011day and near the 50\u2011day moving average, offering upside potential. Fundamentals show modest revenue growth, decent margins and a reasonable P/S for a retailer, and the news is neutral without any red flags. A break above the recent high would confirm the trade; a sharp drop below the 50\u2011day line or a earnings miss on 2027\u201102\u201118 would invalidate it.",
+   "px": 119.43000030517578,
+   "queued": "2026-12-16"
   },
   {
-   "side": "SELL",
-   "sym": "ACGL",
-   "reason": "closed more than 2% under the 50-day average, trend broken"
+   "side": "BUY",
+   "sym": "ROP",
+   "reason": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +19% (+28% vs SPY). revenue growth +12% (last fiscal year), net margin 19%, P/E 29, P/S 5.6, debt/equity 0.49. ROP is pulling back in a strong uptrend with a low RSI and price well above key averages, matching the technical criteria. It boasts robust revenue growth, high net margins and a solid balance sheet, and there are no adverse headlines. Confirmation would be a bounce off the 50\u2011day average; a disappointing earnings report on 2027\u201101\u201126 or a breach of support would negate the thesis.",
+   "setup": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +19% (+28% vs SPY)",
+   "fund": "revenue growth +12% (last fiscal year), net margin 19%, P/E 29, P/S 5.6, debt/equity 0.49",
+   "thesis": "ROP is pulling back in a strong uptrend with a low RSI and price well above key averages, matching the technical criteria. It boasts robust revenue growth, high net margins and a solid balance sheet, and there are no adverse headlines. Confirmation would be a bounce off the 50\u2011day average; a disappointing earnings report on 2027\u201101\u201126 or a breach of support would negate the thesis.",
+   "px": 445.3500061035156,
+   "queued": "2026-12-16"
+  },
+  {
+   "side": "BUY",
+   "sym": "CAH",
+   "reason": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +17% (+25% vs SPY). revenue growth +14% (last fiscal year), net margin 1%, P/E 36, P/S 0.2. CAH fits the pullback\u2011in\u2011uptrend pattern with a low RSI and price above the 200\u2011day average, and its ultra\u2011low P/S suggests valuation upside. Revenue growth is strong and the stock has outperformed the market. No negative news appears; a rally above the 50\u2011day average would support the trade, while a miss on earnings on 2027\u201102\u201104 or a break of support would invalidate it.",
+   "setup": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +17% (+25% vs SPY)",
+   "fund": "revenue growth +14% (last fiscal year), net margin 1%, P/E 36, P/S 0.2",
+   "thesis": "CAH fits the pullback\u2011in\u2011uptrend pattern with a low RSI and price above the 200\u2011day average, and its ultra\u2011low P/S suggests valuation upside. Revenue growth is strong and the stock has outperformed the market. No negative news appears; a rally above the 50\u2011day average would support the trade, while a miss on earnings on 2027\u201102\u201104 or a break of support would invalidate it.",
+   "px": 264.0899963378906,
+   "queued": "2026-12-16"
   }
  ],
  "bench0": 724.75
