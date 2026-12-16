@@ -293,7 +293,7 @@
   },
   {
    "d": "2026-12-16",
-   "eq": 99397.26
+   "eq": 99433.26
   }
  ],
  "bench": [
@@ -323,22 +323,29 @@
   },
   {
    "d": "2026-12-16",
-   "c": 693.43
+   "c": 693.11
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-16T17:10",
- "pending": [],
- "last_bar": 1797440400,
+ "last_run": "2026-12-16T17:20",
+ "pending": [
+  {
+   "sym": "IBM",
+   "stop": 263.57000732421875,
+   "reason": "Opening-range breakout: close 269.47 above the 30-minute high 266.92, above VWAP 267.12, volume 7.2x the day's average, SPY above its VWAP. Stop at the range low 263.57, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797441000,
  "day": "2026-12-16",
  "day_start_eq": 99211.10698934176,
- "entries_today": 2,
+ "entries_today": 3,
  "traded_today": [
   "META",
   "TJX",
   "MA",
   "CI",
-  "HD"
+  "HD",
+  "IBM"
  ],
  "halted": false,
  "label": "delayed free data",
