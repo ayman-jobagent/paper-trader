@@ -32,7 +32,7 @@ def book(title,f):
             out.append(f'<div class=e><b>{esc(sym)}</b> bought {esc(p["entry_date"])} @ {p["entry"]:.2f} x {p["shares"]}, stop {p["stop"]:.2f}<br><span class=m>{esc(p["reason"])}</span></div>')
     if s.get("pending"):
         out.append("<h3>Queued for the next open</h3>")
-        for o in s["pending"]: out.append(f'<div class=e><b>{esc(o["side"])} {esc(o["sym"])}</b><br><span class=m>{esc(o["reason"])}</span></div>')
+        for o in s["pending"]: out.append(f'<div class=e><b>{esc(o.get("side","BUY"))} {esc(o["sym"])}</b><br><span class=m>{esc(o["reason"])}</span></div>')
     out.append("<h3>Closed trades</h3>")
     if not rows: out.append("<p class=m>None yet.</p>")
     for d,sym,b,t,wr,n in reversed(rows):
