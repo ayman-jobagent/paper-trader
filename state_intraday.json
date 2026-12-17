@@ -1,5 +1,5 @@
 {
- "cash": 21059.644279884385,
+ "cash": 1414.779438697864,
  "positions": {
   "CAT": {
    "shares": 34,
@@ -44,6 +44,17 @@
    "high": 421.100672668457,
    "reason": "Opening-range breakout: close 420.68 above the 30-minute high 420.62, above VWAP 420.56, volume 2.1x the day's average, SPY above its VWAP. Stop at the range low 416.39, target 2R, flat by 15:50 ET",
    "cost": 19371.63094274902
+  },
+  "WMT": {
+   "shares": 164,
+   "entry": 119.77966366577147,
+   "entry_date": "2026-12-17",
+   "entry_ts": 1797537000,
+   "stop": 118.28199768066406,
+   "target": 122.77499563598627,
+   "high": 119.77966366577147,
+   "reason": "Opening-range breakout: close 119.65 above the 30-minute high 119.04, above VWAP 119.26, volume 22.3x the day's average, SPY above its VWAP. Stop at the range low 118.28, target 2R, flat by 15:50 ET",
+   "cost": 19644.86484118652
   }
  },
  "trades": [
@@ -438,6 +449,16 @@
    "reason": "Stopped out at the opening-range low (1023.00)",
    "pl": -194.8,
    "pl_pct": -0.0098
+  },
+  {
+   "date": "2026-12-17",
+   "time": "14:50",
+   "side": "BUY",
+   "sym": "WMT",
+   "shares": 164,
+   "price": 119.78,
+   "fee": 1.0,
+   "reason": "Opening-range breakout: close 119.65 above the 30-minute high 119.04, above VWAP 119.26, volume 22.3x the day's average, SPY above its VWAP. Stop at the range low 118.28, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -471,7 +492,7 @@
   },
   {
    "d": "2026-12-17",
-   "eq": 98987.78
+   "eq": 99048.82
   }
  ],
  "bench": [
@@ -505,16 +526,16 @@
   },
   {
    "d": "2026-12-17",
-   "c": 717.35
+   "c": 717.79
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-17T19:51",
+ "last_run": "2026-12-17T20:01",
  "pending": [],
- "last_bar": 1797536400,
+ "last_bar": 1797537000,
  "day": "2026-12-17",
  "day_start_eq": 98864.26572937777,
- "entries_today": 5,
+ "entries_today": 6,
  "traded_today": [
   "CAT",
   "LMT",
@@ -531,7 +552,8 @@
   "V",
   "DE",
   "TXN",
-  "SCHW"
+  "SCHW",
+  "WMT"
  ],
  "halted": false,
  "label": "delayed free data",
