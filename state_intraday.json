@@ -1,5 +1,5 @@
 {
- "cash": 40353.78816690831,
+ "cash": 21016.77102701573,
  "positions": {
   "CAT": {
    "shares": 34,
@@ -33,6 +33,17 @@
    "high": 1032.015970336914,
    "reason": "Opening-range breakout: close 1031.38 above the 30-minute high 1031.07, above VWAP 1029.72, volume 2.1x the day's average, SPY above its VWAP. Stop at the range low 1023.00, target 2R, flat by 15:50 ET",
    "cost": 19609.303436401366
+  },
+  "MA": {
+   "shares": 30,
+   "entry": 644.5339046630859,
+   "entry_date": "2026-12-17",
+   "entry_ts": 1797523500,
+   "stop": 637.9199829101562,
+   "target": 657.7617481689451,
+   "high": 644.5339046630859,
+   "reason": "Opening-range breakout: close 643.89 above the 30-minute high 643.52, above VWAP 643.07, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 637.92, target 2R, flat by 15:50 ET",
+   "cost": 19337.017139892578
   }
  },
  "trades": [
@@ -395,6 +406,16 @@
    "price": 1032.02,
    "fee": 1.0,
    "reason": "Opening-range breakout: close 1031.38 above the 30-minute high 1031.07, above VWAP 1029.72, volume 2.1x the day's average, SPY above its VWAP. Stop at the range low 1023.00, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "11:05",
+   "side": "BUY",
+   "sym": "MA",
+   "shares": 30,
+   "price": 644.53,
+   "fee": 1.0,
+   "reason": "Opening-range breakout: close 643.89 above the 30-minute high 643.52, above VWAP 643.07, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 637.92, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -428,7 +449,7 @@
   },
   {
    "d": "2026-12-17",
-   "eq": 98845.23
+   "eq": 98879.99
   }
  ],
  "bench": [
@@ -462,19 +483,13 @@
   },
   {
    "d": "2026-12-17",
-   "c": 712.65
+   "c": 713.76
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-17T16:10",
- "pending": [
-  {
-   "sym": "MA",
-   "stop": 637.9199829101562,
-   "reason": "Opening-range breakout: close 643.89 above the 30-minute high 643.52, above VWAP 643.07, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 637.92, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1797523200,
+ "last_run": "2026-12-17T16:21",
+ "pending": [],
+ "last_bar": 1797523800,
  "day": "2026-12-17",
  "day_start_eq": 98864.26572937777,
  "entries_today": 4,
