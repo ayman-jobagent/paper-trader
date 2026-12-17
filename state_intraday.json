@@ -428,7 +428,7 @@
   },
   {
    "d": "2026-12-17",
-   "eq": 98893.97
+   "eq": 98845.23
   }
  ],
  "bench": [
@@ -462,16 +462,22 @@
   },
   {
    "d": "2026-12-17",
-   "c": 712.32
+   "c": 712.65
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-17T16:00",
- "pending": [],
- "last_bar": 1797522600,
+ "last_run": "2026-12-17T16:10",
+ "pending": [
+  {
+   "sym": "MA",
+   "stop": 637.9199829101562,
+   "reason": "Opening-range breakout: close 643.89 above the 30-minute high 643.52, above VWAP 643.07, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 637.92, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797523200,
  "day": "2026-12-17",
  "day_start_eq": 98864.26572937777,
- "entries_today": 3,
+ "entries_today": 4,
  "traded_today": [
   "CAT",
   "LMT",
@@ -482,7 +488,8 @@
   "INTU",
   "CSCO",
   "AMGN",
-  "CI"
+  "CI",
+  "MA"
  ],
  "halted": false,
  "label": "delayed free data",
