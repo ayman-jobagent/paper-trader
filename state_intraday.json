@@ -1,6 +1,18 @@
 {
- "cash": 98864.26572937777,
- "positions": {},
+ "cash": 79649.8824533768,
+ "positions": {
+  "CAT": {
+   "shares": 34,
+   "entry": 565.0995081176757,
+   "entry_date": "2026-12-17",
+   "entry_ts": 1797519900,
+   "stop": 558.0,
+   "target": 579.298524353027,
+   "high": 565.0995081176757,
+   "reason": "Opening-range breakout: close 564.74 above the 30-minute high 564.00, above VWAP 561.64, volume 2.0x the day's average, SPY above its VWAP. Stop at the range low 558.00, target 2R, flat by 15:50 ET",
+   "cost": 19214.38327600097
+  }
+ },
  "trades": [
   {
    "date": "2026-12-08",
@@ -331,6 +343,16 @@
    "reason": "Flat before the close (no overnight risk in this book)",
    "pl": -35.48,
    "pl_pct": -0.0017
+  },
+  {
+   "date": "2026-12-17",
+   "time": "10:05",
+   "side": "BUY",
+   "sym": "CAT",
+   "shares": 34,
+   "price": 565.1,
+   "fee": 1.0,
+   "reason": "Opening-range breakout: close 564.74 above the 30-minute high 564.00, above VWAP 561.64, volume 2.0x the day's average, SPY above its VWAP. Stop at the range low 558.00, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -364,7 +386,7 @@
   },
   {
    "d": "2026-12-17",
-   "eq": 98864.27
+   "eq": 98818.74
   }
  ],
  "bench": [
@@ -398,19 +420,13 @@
   },
   {
    "d": "2026-12-17",
-   "c": 711.17
+   "c": 712.6
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-17T15:09",
- "pending": [
-  {
-   "sym": "CAT",
-   "stop": 558.0,
-   "reason": "Opening-range breakout: close 564.74 above the 30-minute high 564.00, above VWAP 561.64, volume 2.0x the day's average, SPY above its VWAP. Stop at the range low 558.00, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1797519600,
+ "last_run": "2026-12-17T15:19",
+ "pending": [],
+ "last_bar": 1797520200,
  "day": "2026-12-17",
  "day_start_eq": 98864.26572937777,
  "entries_today": 1,
