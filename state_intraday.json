@@ -386,7 +386,7 @@
   },
   {
    "d": "2026-12-17",
-   "eq": 98818.74
+   "eq": 98755.16
   }
  ],
  "bench": [
@@ -420,18 +420,19 @@
   },
   {
    "d": "2026-12-17",
-   "c": 712.6
+   "c": 711.69
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-17T15:19",
+ "last_run": "2026-12-17T15:29",
  "pending": [],
- "last_bar": 1797520200,
+ "last_bar": 1797520800,
  "day": "2026-12-17",
  "day_start_eq": 98864.26572937777,
  "entries_today": 1,
  "traded_today": [
-  "CAT"
+  "CAT",
+  "LMT"
  ],
  "halted": false,
  "label": "delayed free data",
