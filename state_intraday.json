@@ -471,7 +471,7 @@
   },
   {
    "d": "2026-12-17",
-   "eq": 98907.09
+   "eq": 98836.32
   }
  ],
  "bench": [
@@ -505,22 +505,16 @@
   },
   {
    "d": "2026-12-17",
-   "c": 716.72
+   "c": 716.21
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-17T19:25",
- "pending": [
-  {
-   "sym": "TXN",
-   "stop": 279.1099853515625,
-   "reason": "Opening-range breakout: close 288.04 above the 30-minute high 284.78, above VWAP 285.06, volume 1.8x the day's average, SPY above its VWAP. Stop at the range low 279.11, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1797534900,
+ "last_run": "2026-12-17T19:41",
+ "pending": [],
+ "last_bar": 1797535800,
  "day": "2026-12-17",
  "day_start_eq": 98864.26572937777,
- "entries_today": 6,
+ "entries_today": 5,
  "traded_today": [
   "CAT",
   "LMT",
@@ -536,7 +530,8 @@
   "GOOGL",
   "V",
   "DE",
-  "TXN"
+  "TXN",
+  "SCHW"
  ],
  "halted": false,
  "label": "delayed free data",
