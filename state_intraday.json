@@ -1,51 +1,6 @@
 {
- "cash": 19793.401022899678,
- "positions": {
-  "CI": {
-   "shares": 77,
-   "entry": 256.5012401123047,
-   "entry_date": "2026-12-18",
-   "entry_ts": 1797611700,
-   "stop": 253.16000366210938,
-   "target": 263.1837130126953,
-   "high": 256.5012401123047,
-   "reason": "Opening-range breakout: close 256.26 above the 30-minute high 254.82, above VWAP 254.81, volume 1.9x the day's average, SPY above its VWAP. Stop at the range low 253.16, target 2R, flat by 15:50 ET",
-   "cost": 19751.59548864746
-  },
-  "CB": {
-   "shares": 55,
-   "entry": 357.68731655883784,
-   "entry_date": "2026-12-18",
-   "entry_ts": 1797614100,
-   "stop": 353.0950012207031,
-   "target": 366.87194723510726,
-   "high": 357.68731655883784,
-   "reason": "Opening-range breakout: close 357.32 above the 30-minute high 355.48, above VWAP 355.39, volume 6.4x the day's average, SPY above its VWAP. Stop at the range low 353.10, target 2R, flat by 15:50 ET",
-   "cost": 19673.80241073608
-  },
-  "LOW": {
-   "shares": 90,
-   "entry": 219.0588363342285,
-   "entry_date": "2026-12-18",
-   "entry_ts": 1797614100,
-   "stop": 215.7899932861328,
-   "target": 225.59652243041984,
-   "high": 219.0588363342285,
-   "reason": "Opening-range breakout: close 218.77 above the 30-minute high 217.76, above VWAP 217.60, volume 4.7x the day's average, SPY above its VWAP. Stop at the range low 215.79, target 2R, flat by 15:50 ET",
-   "cost": 19716.295270080565
-  },
-  "WMT": {
-   "shares": 162,
-   "entry": 121.8367113342285,
-   "entry_date": "2026-12-18",
-   "entry_ts": 1797622800,
-   "stop": 120.375,
-   "target": 124.76013400268549,
-   "high": 121.8367113342285,
-   "reason": "Opening-range breakout: close 121.72 above the 30-minute high 121.68, above VWAP 121.48, volume 2.4x the day's average, SPY above its VWAP. Stop at the range low 120.38, target 2R, flat by 15:50 ET",
-   "cost": 19738.547236145016
-  }
- },
+ "cash": 98244.21913317495,
+ "positions": {},
  "trades": [
   {
    "date": "2026-12-08",
@@ -570,6 +525,54 @@
    "reason": "Stopped out at the opening-range low (45.28)",
    "pl": -281.24,
    "pl_pct": -0.014
+  },
+  {
+   "date": "2026-12-18",
+   "time": "15:50",
+   "side": "SELL",
+   "sym": "CI",
+   "shares": 77,
+   "price": 254.71,
+   "fee": 1.56,
+   "reason": "Flat before the close (no overnight risk in this book)",
+   "pl": -140.48,
+   "pl_pct": -0.007
+  },
+  {
+   "date": "2026-12-18",
+   "time": "15:50",
+   "side": "SELL",
+   "sym": "CB",
+   "shares": 55,
+   "price": 354.88,
+   "fee": 1.55,
+   "reason": "Flat before the close (no overnight risk in this book)",
+   "pl": -156.69,
+   "pl_pct": -0.0078
+  },
+  {
+   "date": "2026-12-18",
+   "time": "15:50",
+   "side": "SELL",
+   "sym": "LOW",
+   "shares": 90,
+   "price": 217.84,
+   "fee": 1.56,
+   "reason": "Flat before the close (no overnight risk in this book)",
+   "pl": -112.08,
+   "pl_pct": -0.0056
+  },
+  {
+   "date": "2026-12-18",
+   "time": "15:50",
+   "side": "SELL",
+   "sym": "WMT",
+   "shares": 162,
+   "price": 121.73,
+   "fee": 1.58,
+   "reason": "Flat before the close (no overnight risk in this book)",
+   "pl": -20.17,
+   "pl_pct": -0.0009
   }
  ],
  "equity": [
@@ -607,7 +610,7 @@
   },
   {
    "d": "2026-12-18",
-   "eq": 98333.82
+   "eq": 98244.22
   }
  ],
  "bench": [
@@ -645,13 +648,13 @@
   },
   {
    "d": "2026-12-18",
-   "c": 726.46
+   "c": 727.3
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-18T20:57",
+ "last_run": "2026-12-18T21:07",
  "pending": [],
- "last_bar": 1797626700,
+ "last_bar": 1797627300,
  "day": "2026-12-18",
  "day_start_eq": 98954.88088974767,
  "entries_today": 5,
@@ -685,5 +688,5 @@
  "halted": false,
  "label": "delayed free data",
  "bench0": 722.7899780273438,
- "closed": "2026-12-17"
+ "closed": "2026-12-18"
 }
