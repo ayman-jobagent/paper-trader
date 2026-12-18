@@ -1,5 +1,5 @@
 {
- "cash": 79184.55260140996,
+ "cash": 59432.957112762495,
  "positions": {
   "BSX": {
    "shares": 431,
@@ -11,6 +11,17 @@
    "high": 45.86581969451904,
    "reason": "Opening-range breakout: close 45.82 above the 30-minute high 45.78, above VWAP 45.67, volume 3.5x the day's average, SPY above its VWAP. Stop at the range low 45.28, target 2R, flat by 15:50 ET",
    "cost": 19770.328288337707
+  },
+  "CI": {
+   "shares": 77,
+   "entry": 256.5012401123047,
+   "entry_date": "2026-12-18",
+   "entry_ts": 1797611700,
+   "stop": 253.16000366210938,
+   "target": 263.1837130126953,
+   "high": 256.5012401123047,
+   "reason": "Opening-range breakout: close 256.26 above the 30-minute high 254.82, above VWAP 254.81, volume 1.9x the day's average, SPY above its VWAP. Stop at the range low 253.16, target 2R, flat by 15:50 ET",
+   "cost": 19751.59548864746
   }
  },
  "trades": [
@@ -485,6 +496,16 @@
    "price": 45.87,
    "fee": 2.16,
    "reason": "Opening-range breakout: close 45.82 above the 30-minute high 45.78, above VWAP 45.67, volume 3.5x the day's average, SPY above its VWAP. Stop at the range low 45.28, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "11:35",
+   "side": "BUY",
+   "sym": "CI",
+   "shares": 77,
+   "price": 256.5,
+   "fee": 1.0,
+   "reason": "Opening-range breakout: close 256.26 above the 30-minute high 254.82, above VWAP 254.81, volume 1.9x the day's average, SPY above its VWAP. Stop at the range low 253.16, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -522,7 +543,7 @@
   },
   {
    "d": "2026-12-18",
-   "eq": 99001.93
+   "eq": 99043.18
   }
  ],
  "bench": [
@@ -560,27 +581,16 @@
   },
   {
    "d": "2026-12-18",
-   "c": 726.65
+   "c": 727.37
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-18T16:38",
- "pending": [
-  {
-   "sym": "GE",
-   "stop": 330.9949951171875,
-   "reason": "Opening-range breakout: close 336.67 above the 30-minute high 335.03, above VWAP 333.19, volume 2.3x the day's average, SPY above its VWAP. Stop at the range low 330.99, target 2R, flat by 15:50 ET"
-  },
-  {
-   "sym": "CI",
-   "stop": 253.16000366210938,
-   "reason": "Opening-range breakout: close 256.26 above the 30-minute high 254.82, above VWAP 254.81, volume 1.9x the day's average, SPY above its VWAP. Stop at the range low 253.16, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1797611400,
+ "last_run": "2026-12-18T16:48",
+ "pending": [],
+ "last_bar": 1797612000,
  "day": "2026-12-18",
  "day_start_eq": 98954.88088974767,
- "entries_today": 3,
+ "entries_today": 2,
  "traded_today": [
   "BSX",
   "PGR",
