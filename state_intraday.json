@@ -585,7 +585,7 @@
   },
   {
    "d": "2026-12-18",
-   "eq": 98684.23
+   "eq": 98614.62
   }
  ],
  "bench": [
@@ -623,19 +623,19 @@
   },
   {
    "d": "2026-12-18",
-   "c": 726.0
+   "c": 725.7
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-18T17:57",
+ "last_run": "2026-12-18T18:08",
  "pending": [
   {
-   "sym": "SPGI",
-   "stop": 452.5799865722656,
-   "reason": "Opening-range breakout: close 461.55 above the 30-minute high 457.44, above VWAP 459.91, volume 2.5x the day's average, SPY above its VWAP. Stop at the range low 452.58, target 2R, flat by 15:50 ET"
+   "sym": "MA",
+   "stop": 648.010009765625,
+   "reason": "Opening-range breakout: close 658.03 above the 30-minute high 654.63, above VWAP 654.28, volume 5.7x the day's average, SPY above its VWAP. Stop at the range low 648.01, target 2R, flat by 15:50 ET"
   }
  ],
- "last_bar": 1797615900,
+ "last_bar": 1797616500,
  "day": "2026-12-18",
  "day_start_eq": 98954.88088974767,
  "entries_today": 5,
@@ -653,7 +653,8 @@
   "LOW",
   "DE",
   "V",
-  "SPGI"
+  "SPGI",
+  "MA"
  ],
  "halted": false,
  "label": "delayed free data",
