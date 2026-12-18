@@ -585,7 +585,7 @@
   },
   {
    "d": "2026-12-18",
-   "eq": 98435.45
+   "eq": 98367.51
   }
  ],
  "bench": [
@@ -623,16 +623,22 @@
   },
   {
    "d": "2026-12-18",
-   "c": 726.36
+   "c": 726.04
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-18T19:17",
- "pending": [],
- "last_bar": 1797620700,
+ "last_run": "2026-12-18T19:28",
+ "pending": [
+  {
+   "sym": "AVGO",
+   "stop": 381.9599914550781,
+   "reason": "Opening-range breakout: close 391.00 above the 30-minute high 390.65, above VWAP 388.02, volume 2.4x the day's average, SPY above its VWAP. Stop at the range low 381.96, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797621300,
  "day": "2026-12-18",
  "day_start_eq": 98954.88088974767,
- "entries_today": 4,
+ "entries_today": 5,
  "traded_today": [
   "BSX",
   "PGR",
@@ -654,7 +660,8 @@
   "PEP",
   "NVDA",
   "BA",
-  "MSFT"
+  "MSFT",
+  "AVGO"
  ],
  "halted": false,
  "label": "delayed free data",
