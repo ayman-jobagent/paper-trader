@@ -522,7 +522,7 @@
   },
   {
    "d": "2026-12-18",
-   "eq": 99081.67
+   "eq": 99014.86
   }
  ],
  "bench": [
@@ -560,18 +560,19 @@
   },
   {
    "d": "2026-12-18",
-   "c": 720.48
+   "c": 722.49
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-18T15:39",
+ "last_run": "2026-12-18T15:49",
  "pending": [],
- "last_bar": 1797607800,
+ "last_bar": 1797608400,
  "day": "2026-12-18",
  "day_start_eq": 98954.88088974767,
  "entries_today": 1,
  "traded_today": [
-  "BSX"
+  "BSX",
+  "PGR"
  ],
  "halted": false,
  "label": "delayed free data",
