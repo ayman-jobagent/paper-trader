@@ -522,7 +522,7 @@
   },
   {
    "d": "2026-12-18",
-   "eq": 98954.52
+   "eq": 99001.93
   }
  ],
  "bench": [
@@ -560,22 +560,36 @@
   },
   {
    "d": "2026-12-18",
-   "c": 725.69
+   "c": 726.65
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-18T16:20",
- "pending": [],
- "last_bar": 1797610200,
+ "last_run": "2026-12-18T16:38",
+ "pending": [
+  {
+   "sym": "GE",
+   "stop": 330.9949951171875,
+   "reason": "Opening-range breakout: close 336.67 above the 30-minute high 335.03, above VWAP 333.19, volume 2.3x the day's average, SPY above its VWAP. Stop at the range low 330.99, target 2R, flat by 15:50 ET"
+  },
+  {
+   "sym": "CI",
+   "stop": 253.16000366210938,
+   "reason": "Opening-range breakout: close 256.26 above the 30-minute high 254.82, above VWAP 254.81, volume 1.9x the day's average, SPY above its VWAP. Stop at the range low 253.16, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797611400,
  "day": "2026-12-18",
  "day_start_eq": 98954.88088974767,
- "entries_today": 1,
+ "entries_today": 3,
  "traded_today": [
   "BSX",
   "PGR",
   "TMO",
   "UNP",
-  "REGN"
+  "REGN",
+  "HON",
+  "GE",
+  "CI"
  ],
  "halted": false,
  "label": "delayed free data",
