@@ -1,6 +1,18 @@
 {
- "cash": 98244.21913317495,
- "positions": {},
+ "cash": 78630.8779200936,
+ "positions": {
+  "BAC": {
+   "shares": 418,
+   "entry": 46.91686893081665,
+   "entry_date": "2026-12-21",
+   "entry_ts": 1797867900,
+   "stop": 46.55500030517578,
+   "target": 47.64060618209838,
+   "high": 46.91686893081665,
+   "reason": "Opening-range breakout: close 46.88 above the 30-minute high 46.80, above VWAP 46.70, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 46.56, target 2R, flat by 15:50 ET",
+   "cost": 19613.34121308136
+  }
+ },
  "trades": [
   {
    "date": "2026-12-08",
@@ -573,6 +585,16 @@
    "reason": "Flat before the close (no overnight risk in this book)",
    "pl": -20.17,
    "pl_pct": -0.0009
+  },
+  {
+   "date": "2026-12-21",
+   "time": "10:45",
+   "side": "BUY",
+   "sym": "BAC",
+   "shares": 418,
+   "price": 46.92,
+   "fee": 2.09,
+   "reason": "Opening-range breakout: close 46.88 above the 30-minute high 46.80, above VWAP 46.70, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 46.56, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -614,7 +636,7 @@
   },
   {
    "d": "2026-12-21",
-   "eq": 98244.22
+   "eq": 98222.5
   }
  ],
  "bench": [
@@ -656,25 +678,20 @@
   },
   {
    "d": "2026-12-21",
-   "c": 731.69
+   "c": 732.62
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-21T15:49",
- "pending": [
-  {
-   "sym": "BAC",
-   "stop": 46.55500030517578,
-   "reason": "Opening-range breakout: close 46.88 above the 30-minute high 46.80, above VWAP 46.70, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 46.56, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1797867600,
+ "last_run": "2026-12-21T15:59",
+ "pending": [],
+ "last_bar": 1797868200,
  "day": "2026-12-21",
  "day_start_eq": 98244.21913317495,
  "entries_today": 1,
  "traded_today": [
   "RTX",
-  "BAC"
+  "BAC",
+  "GE"
  ],
  "halted": false,
  "label": "delayed free data",
