@@ -721,7 +721,7 @@
   },
   {
    "d": "2026-12-21",
-   "eq": 97897.33
+   "eq": 97932.32
   }
  ],
  "bench": [
@@ -763,16 +763,22 @@
   },
   {
    "d": "2026-12-21",
-   "c": 730.28
+   "c": 730.7
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-21T18:48",
- "pending": [],
- "last_bar": 1797878100,
+ "last_run": "2026-12-21T18:58",
+ "pending": [
+  {
+   "sym": "NEE",
+   "stop": 81.49500274658203,
+   "reason": "Opening-range breakout: close 82.44 above the 30-minute high 82.28, above VWAP 82.21, volume 1.5x the day's average, SPY above its VWAP. Stop at the range low 81.50, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797879000,
  "day": "2026-12-21",
  "day_start_eq": 98244.21913317495,
- "entries_today": 5,
+ "entries_today": 6,
  "traded_today": [
   "RTX",
   "BAC",
@@ -781,7 +787,9 @@
   "MA",
   "PFE",
   "XOM",
-  "V"
+  "V",
+  "AAPL",
+  "NEE"
  ],
  "halted": false,
  "label": "delayed free data",
