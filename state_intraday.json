@@ -678,7 +678,7 @@
   },
   {
    "d": "2026-12-21",
-   "eq": 98158.16
+   "eq": 98128.62
   }
  ],
  "bench": [
@@ -720,29 +720,36 @@
   },
   {
    "d": "2026-12-21",
-   "c": 732.53
+   "c": 731.65
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-21T16:10",
+ "last_run": "2026-12-21T16:20",
  "pending": [
   {
-   "sym": "PFE",
-   "stop": 25.40999984741211,
-   "reason": "Opening-range breakout: close 26.00 above the 30-minute high 25.77, above VWAP 25.71, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 25.41, target 2R, flat by 15:50 ET"
+   "sym": "XOM",
+   "stop": 154.0,
+   "reason": "Opening-range breakout: close 155.23 above the 30-minute high 155.16, above VWAP 155.11, volume 2.2x the day's average, SPY above its VWAP. Stop at the range low 154.00, target 2R, flat by 15:50 ET"
+  },
+  {
+   "sym": "V",
+   "stop": 426.9118957519531,
+   "reason": "Opening-range breakout: close 432.58 above the 30-minute high 431.53, above VWAP 430.84, volume 2.0x the day's average, SPY above its VWAP. Stop at the range low 426.91, target 2R, flat by 15:50 ET"
   }
  ],
- "last_bar": 1797868800,
+ "last_bar": 1797869400,
  "day": "2026-12-21",
  "day_start_eq": 98244.21913317495,
- "entries_today": 4,
+ "entries_today": 5,
  "traded_today": [
   "RTX",
   "BAC",
   "GE",
   "MSFT",
   "MA",
-  "PFE"
+  "PFE",
+  "XOM",
+  "V"
  ],
  "halted": false,
  "label": "delayed free data",
