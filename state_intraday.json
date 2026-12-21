@@ -1,5 +1,5 @@
 {
- "cash": 807.8866089974108,
+ "cash": 20078.075486560887,
  "positions": {
   "BAC": {
    "shares": 418,
@@ -11,17 +11,6 @@
    "high": 46.91686893081665,
    "reason": "Opening-range breakout: close 46.88 above the 30-minute high 46.80, above VWAP 46.70, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 46.56, target 2R, flat by 15:50 ET",
    "cost": 19613.34121308136
-  },
-  "MSFT": {
-   "shares": 42,
-   "entry": 465.78532733154293,
-   "entry_date": "2026-12-21",
-   "entry_ts": 1797868800,
-   "stop": 459.4505920410156,
-   "target": 478.45479791259754,
-   "high": 465.78532733154293,
-   "reason": "Opening-range breakout: close 465.26 above the 30-minute high 464.66, above VWAP 463.69, volume 7.8x the day's average, SPY above its VWAP. Stop at the range low 459.45, target 2R, flat by 15:50 ET",
-   "cost": 19563.9837479248
   },
   "MA": {
    "shares": 29,
@@ -679,6 +668,18 @@
    "price": 433.08,
    "fee": 1.0,
    "reason": "Opening-range breakout: close 432.58 above the 30-minute high 431.53, above VWAP 430.84, volume 2.0x the day's average, SPY above its VWAP. Stop at the range low 426.91, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-21",
+   "time": "13:35",
+   "side": "SELL",
+   "sym": "MSFT",
+   "shares": 42,
+   "price": 458.85,
+   "fee": 1.54,
+   "reason": "Stopped out at the opening-range low (459.45)",
+   "pl": -293.79,
+   "pl_pct": -0.0149
   }
  ],
  "equity": [
@@ -720,7 +721,7 @@
   },
   {
    "d": "2026-12-21",
-   "eq": 97904.6
+   "eq": 97897.33
   }
  ],
  "bench": [
@@ -762,13 +763,13 @@
   },
   {
    "d": "2026-12-21",
-   "c": 730.35
+   "c": 730.28
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-21T18:23",
+ "last_run": "2026-12-21T18:48",
  "pending": [],
- "last_bar": 1797876900,
+ "last_bar": 1797878100,
  "day": "2026-12-21",
  "day_start_eq": 98244.21913317495,
  "entries_today": 5,
