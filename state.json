@@ -1,5 +1,5 @@
 {
- "cash": 29479.62104656223,
+ "cash": 21860.820686103856,
  "positions": {
   "NDAQ": {
    "shares": 68,
@@ -70,10 +70,19 @@
    "shares": 17,
    "entry": 443.64321221923825,
    "entry_date": "2026-12-17",
-   "stop": 412.1864868164063,
-   "high": 457.9849853515625,
+   "stop": 413.6219879150391,
+   "high": 459.5799865722656,
    "reason": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +19% (+28% vs SPY). revenue growth +12% (last fiscal year), net margin 19%, P/E 29, P/S 5.6, debt/equity 0.49. ROP displays a similar pullback\u2011in\u2011uptrend pattern, RSI 22 and a robust 3\u2011month gain (+19%). Fundamentals are strong: double\u2011digit revenue growth (+12%), high net margin (19%) and reasonable leverage (DE 0.49). Headlines are benign, and no adverse events are noted; a failure to hold the 50\u2011day trend line would prove the setup wrong.",
    "cost": 7542.93460772705
+  },
+  "DRI": {
+   "shares": 31,
+   "entry": 245.7354954986572,
+   "entry_date": "2026-12-21",
+   "stop": 226.07665585876464,
+   "high": 248.98500061035156,
+   "reason": "breakout: closed within 1% of its 55-day high on 3.4x average volume, 3-month return +16% (+22% vs SPY). revenue growth +9% (last fiscal year), net margin 9%, P/E 23, P/S 2.1, debt/equity 0.79. The stock broke out near its 55\u2011day high on strong volume and is up 16% YTD, aligning with the technical trigger. Fundamentals are solid with 9% revenue growth, a healthy 9% margin and reasonable valuation (P/E 23, P/S 2.1). The Uber Eats partnership and Olive Garden rebound reinforce upside; a miss on the upcoming 2026\u201112\u201118 earnings would invalidate the trade.",
+   "cost": 7618.800360458374
   }
  },
  "trades": [
@@ -334,6 +343,15 @@
    "reason": "closed more than 2% under the 50-day average, trend broken",
    "pl": 191.35,
    "pl_pct": 0.0252
+  },
+  {
+   "date": "2026-12-21",
+   "side": "BUY",
+   "sym": "DRI",
+   "shares": 31,
+   "price": 245.74,
+   "fee": 1.0,
+   "reason": "breakout: closed within 1% of its 55-day high on 3.4x average volume, 3-month return +16% (+22% vs SPY). revenue growth +9% (last fiscal year), net margin 9%, P/E 23, P/S 2.1, debt/equity 0.79. The stock broke out near its 55\u2011day high on strong volume and is up 16% YTD, aligning with the technical trigger. Fundamentals are solid with 9% revenue growth, a healthy 9% margin and reasonable valuation (P/E 23, P/S 2.1). The Uber Eats partnership and Olive Garden rebound reinforce upside; a miss on the upcoming 2026\u201112\u201118 earnings would invalidate the trade."
   }
  ],
  "equity": [
@@ -376,6 +394,10 @@
   {
    "d": "2026-12-18",
    "eq": 98497.92
+  },
+  {
+   "d": "2026-12-21",
+   "eq": 97877.99
   }
  ],
  "bench": [
@@ -418,21 +440,14 @@
   {
    "d": "2026-12-18",
    "c": 727.39
+  },
+  {
+   "d": "2026-12-21",
+   "c": 731.48
   }
  ],
  "start_date": "2026-12-07",
- "last_run": "2026-12-18",
- "pending": [
-  {
-   "side": "BUY",
-   "sym": "DRI",
-   "reason": "breakout: closed within 1% of its 55-day high on 3.4x average volume, 3-month return +16% (+22% vs SPY). revenue growth +9% (last fiscal year), net margin 9%, P/E 23, P/S 2.1, debt/equity 0.79. The stock broke out near its 55\u2011day high on strong volume and is up 16% YTD, aligning with the technical trigger. Fundamentals are solid with 9% revenue growth, a healthy 9% margin and reasonable valuation (P/E 23, P/S 2.1). The Uber Eats partnership and Olive Garden rebound reinforce upside; a miss on the upcoming 2026\u201112\u201118 earnings would invalidate the trade.",
-   "setup": "breakout: closed within 1% of its 55-day high on 3.4x average volume, 3-month return +16% (+22% vs SPY)",
-   "fund": "revenue growth +9% (last fiscal year), net margin 9%, P/E 23, P/S 2.1, debt/equity 0.79",
-   "thesis": "The stock broke out near its 55\u2011day high on strong volume and is up 16% YTD, aligning with the technical trigger. Fundamentals are solid with 9% revenue growth, a healthy 9% margin and reasonable valuation (P/E 23, P/S 2.1). The Uber Eats partnership and Olive Garden rebound reinforce upside; a miss on the upcoming 2026\u201112\u201118 earnings would invalidate the trade.",
-   "px": 245.3699951171875,
-   "queued": "2026-12-18"
-  }
- ],
+ "last_run": "2026-12-21",
+ "pending": [],
  "bench0": 721.1900024414062
 }

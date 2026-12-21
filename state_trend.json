@@ -98,6 +98,10 @@
   {
    "d": "2026-12-18",
    "eq": 99972.3
+  },
+  {
+   "d": "2026-12-21",
+   "eq": 100911.2
   }
  ],
  "bench": [
@@ -128,29 +132,33 @@
   {
    "d": "2026-12-18",
    "c": 727.39
+  },
+  {
+   "d": "2026-12-21",
+   "c": 731.48
   }
  ],
  "start_date": "2026-12-10",
- "last_run": "2026-12-18",
+ "last_run": "2026-12-21",
  "pending": [],
  "bench0": 703.5,
  "hindsight": {
-  "date": "2026-12-18",
+  "date": "2026-12-21",
   "note": "hand-picked twelve, hindsight by construction: kept only to show the difference",
   "picks": [
    {
     "sym": "META",
-    "ret6": 0.2636,
+    "ret6": 0.2814,
     "above": true
    },
    {
     "sym": "MSFT",
-    "ret6": 0.2309,
+    "ret6": 0.2489,
     "above": true
    },
    {
-    "sym": "AAPL",
-    "ret6": 0.1372,
+    "sym": "AMZN",
+    "ret6": 0.1582,
     "above": true
    }
   ]
