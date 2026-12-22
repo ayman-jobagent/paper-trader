@@ -793,7 +793,7 @@
   },
   {
    "d": "2026-12-22",
-   "eq": 97785.13
+   "eq": 97736.79
   }
  ],
  "bench": [
@@ -839,22 +839,16 @@
   },
   {
    "d": "2026-12-22",
-   "c": 727.53
+   "c": 727.24
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-22T15:59",
- "pending": [
-  {
-   "sym": "COP",
-   "stop": 134.02999877929688,
-   "reason": "Opening-range breakout: close 136.71 above the 30-minute high 136.07, above VWAP 135.70, volume 2.8x the day's average, SPY above its VWAP. Stop at the range low 134.03, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1797954600,
+ "last_run": "2026-12-22T16:09",
+ "pending": [],
+ "last_bar": 1797955200,
  "day": "2026-12-22",
  "day_start_eq": 97886.82308520898,
- "entries_today": 3,
+ "entries_today": 2,
  "traded_today": [
   "MA",
   "ACN",
