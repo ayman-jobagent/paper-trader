@@ -1,5 +1,5 @@
 {
- "cash": 78259.62805007561,
+ "cash": 58733.27764890298,
  "positions": {
   "MA": {
    "shares": 29,
@@ -11,6 +11,17 @@
    "high": 669.6790197753905,
    "reason": "Opening-range breakout: close 668.92 above the 30-minute high 668.83, above VWAP 667.99, volume 5.3x the day's average, SPY above its VWAP. Stop at the range low 662.04, target 2R, flat by 15:50 ET",
    "cost": 19421.691573486325
+  },
+  "UBER": {
+   "shares": 319,
+   "entry": 61.20614545822143,
+   "entry_date": "2026-12-22",
+   "entry_ts": 1797968700,
+   "stop": 60.310001373291016,
+   "target": 62.99843362808225,
+   "high": 61.20614545822143,
+   "reason": "Opening-range breakout: close 61.15 above the 30-minute high 60.95, above VWAP 60.84, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 60.31, target 2R, flat by 15:50 ET",
+   "cost": 19526.350401172636
   }
  },
  "trades": [
@@ -749,6 +760,16 @@
    "reason": "Stopped out at the opening-range low (94.46)",
    "pl": -205.5,
    "pl_pct": -0.0104
+  },
+  {
+   "date": "2026-12-22",
+   "time": "14:45",
+   "side": "BUY",
+   "sym": "UBER",
+   "shares": 319,
+   "price": 61.21,
+   "fee": 1.59,
+   "reason": "Opening-range breakout: close 61.15 above the 30-minute high 60.95, above VWAP 60.84, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 60.31, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -794,7 +815,7 @@
   },
   {
    "d": "2026-12-22",
-   "eq": 97600.02
+   "eq": 97572.57
   }
  ],
  "bench": [
@@ -840,19 +861,13 @@
   },
   {
    "d": "2026-12-22",
-   "c": 727.64
+   "c": 727.32
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-22T19:50",
- "pending": [
-  {
-   "sym": "UBER",
-   "stop": 60.310001373291016,
-   "reason": "Opening-range breakout: close 61.15 above the 30-minute high 60.95, above VWAP 60.84, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 60.31, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1797968400,
+ "last_run": "2026-12-22T20:00",
+ "pending": [],
+ "last_bar": 1797969000,
  "day": "2026-12-22",
  "day_start_eq": 97886.82308520898,
  "entries_today": 3,
