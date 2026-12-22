@@ -794,7 +794,7 @@
   },
   {
    "d": "2026-12-22",
-   "eq": 97622.64
+   "eq": 97631.63
   }
  ],
  "bench": [
@@ -840,22 +840,30 @@
   },
   {
    "d": "2026-12-22",
-   "c": 726.38
+   "c": 728.45
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-22T18:25",
- "pending": [],
- "last_bar": 1797963300,
+ "last_run": "2026-12-22T18:50",
+ "pending": [
+  {
+   "sym": "ADI",
+   "stop": 351.7300109863281,
+   "reason": "Opening-range breakout: close 358.01 above the 30-minute high 357.22, above VWAP 353.77, volume 2.1x the day's average, SPY above its VWAP. Stop at the range low 351.73, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797964800,
  "day": "2026-12-22",
  "day_start_eq": 97886.82308520898,
- "entries_today": 2,
+ "entries_today": 3,
  "traded_today": [
   "MA",
   "ACN",
   "SCHW",
   "COP",
-  "META"
+  "META",
+  "PANW",
+  "ADI"
  ],
  "halted": false,
  "label": "delayed free data",
