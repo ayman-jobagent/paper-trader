@@ -1,5 +1,5 @@
 {
- "cash": 58733.27764890298,
+ "cash": 20267.55111276254,
  "positions": {
   "MA": {
    "shares": 29,
@@ -22,6 +22,28 @@
    "high": 61.20614545822143,
    "reason": "Opening-range breakout: close 61.15 above the 30-minute high 60.95, above VWAP 60.84, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 60.31, target 2R, flat by 15:50 ET",
    "cost": 19526.350401172636
+  },
+  "T": {
+   "shares": 815,
+   "entry": 23.968944694519042,
+   "entry_date": "2026-12-22",
+   "entry_ts": 1797971100,
+   "stop": 23.709999084472656,
+   "target": 24.486835914611813,
+   "high": 23.968944694519042,
+   "reason": "Opening-range breakout: close 23.94 above the 30-minute high 23.87, above VWAP 23.80, volume 2.8x the day's average, SPY above its VWAP. Stop at the range low 23.71, target 2R, flat by 15:50 ET",
+   "cost": 19538.76992603302
+  },
+  "DE": {
+   "shares": 30,
+   "entry": 630.865220336914,
+   "entry_date": "2026-12-22",
+   "entry_ts": 1797971400,
+   "stop": 625.2550048828125,
+   "target": 642.0856512451171,
+   "high": 630.865220336914,
+   "reason": "Opening-range breakout: close 630.00 above the 30-minute high 629.20, above VWAP 628.57, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 625.26, target 2R, flat by 15:50 ET",
+   "cost": 18926.95661010742
   }
  },
  "trades": [
@@ -770,6 +792,26 @@
    "price": 61.21,
    "fee": 1.59,
    "reason": "Opening-range breakout: close 61.15 above the 30-minute high 60.95, above VWAP 60.84, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 60.31, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "15:25",
+   "side": "BUY",
+   "sym": "T",
+   "shares": 815,
+   "price": 23.97,
+   "fee": 4.08,
+   "reason": "Opening-range breakout: close 23.94 above the 30-minute high 23.87, above VWAP 23.80, volume 2.8x the day's average, SPY above its VWAP. Stop at the range low 23.71, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "15:30",
+   "side": "BUY",
+   "sym": "DE",
+   "shares": 30,
+   "price": 630.87,
+   "fee": 1.0,
+   "reason": "Opening-range breakout: close 630.00 above the 30-minute high 629.20, above VWAP 628.57, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 625.26, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -815,7 +857,7 @@
   },
   {
    "d": "2026-12-22",
-   "eq": 97615.32
+   "eq": 97550.06
   }
  ],
  "bench": [
@@ -861,24 +903,13 @@
   },
   {
    "d": "2026-12-22",
-   "c": 727.24
+   "c": 727.87
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-22T20:31",
- "pending": [
-  {
-   "sym": "T",
-   "stop": 23.709999084472656,
-   "reason": "Opening-range breakout: close 23.94 above the 30-minute high 23.87, above VWAP 23.80, volume 2.8x the day's average, SPY above its VWAP. Stop at the range low 23.71, target 2R, flat by 15:50 ET"
-  },
-  {
-   "sym": "QCOM",
-   "stop": 158.17799377441406,
-   "reason": "Opening-range breakout: close 161.63 above the 30-minute high 161.22, above VWAP 160.02, volume 1.5x the day's average, SPY above its VWAP. Stop at the range low 158.18, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1797970800,
+ "last_run": "2026-12-22T20:43",
+ "pending": [],
+ "last_bar": 1797971700,
  "day": "2026-12-22",
  "day_start_eq": 97886.82308520898,
  "entries_today": 5,
@@ -892,7 +923,8 @@
   "ADI",
   "UBER",
   "T",
-  "QCOM"
+  "QCOM",
+  "DE"
  ],
  "halted": false,
  "label": "delayed free data",
