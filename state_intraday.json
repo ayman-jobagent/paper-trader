@@ -1,6 +1,18 @@
 {
- "cash": 97886.82308520898,
- "positions": {},
+ "cash": 78465.13151172265,
+ "positions": {
+  "MA": {
+   "shares": 29,
+   "entry": 669.6790197753905,
+   "entry_date": "2026-12-22",
+   "entry_ts": 1797952800,
+   "stop": 662.0399780273438,
+   "target": 684.9571032714841,
+   "high": 669.6790197753905,
+   "reason": "Opening-range breakout: close 668.92 above the 30-minute high 668.83, above VWAP 667.99, volume 5.3x the day's average, SPY above its VWAP. Stop at the range low 662.04, target 2R, flat by 15:50 ET",
+   "cost": 19421.691573486325
+  }
+ },
  "trades": [
   {
    "date": "2026-12-08",
@@ -705,6 +717,16 @@
    "reason": "Flat before the close (no overnight risk in this book)",
    "pl": -74.0,
    "pl_pct": -0.0036
+  },
+  {
+   "date": "2026-12-22",
+   "time": "10:20",
+   "side": "BUY",
+   "sym": "MA",
+   "shares": 29,
+   "price": 669.68,
+   "fee": 1.0,
+   "reason": "Opening-range breakout: close 668.92 above the 30-minute high 668.83, above VWAP 667.99, volume 5.3x the day's average, SPY above its VWAP. Stop at the range low 662.04, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -750,7 +772,7 @@
   },
   {
    "d": "2026-12-22",
-   "eq": 97886.82
+   "eq": 97858.3
   }
  ],
  "bench": [
@@ -796,17 +818,26 @@
   },
   {
    "d": "2026-12-22",
-   "c": 726.91
+   "c": 728.22
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-22T15:21",
- "pending": [],
- "last_bar": 1797952200,
+ "last_run": "2026-12-22T15:32",
+ "pending": [
+  {
+   "sym": "ACN",
+   "stop": 219.80999755859375,
+   "reason": "Opening-range breakout: close 223.97 above the 30-minute high 223.66, above VWAP 222.11, volume 1.5x the day's average, SPY above its VWAP. Stop at the range low 219.81, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797952800,
  "day": "2026-12-22",
  "day_start_eq": 97886.82308520898,
- "entries_today": 0,
- "traded_today": [],
+ "entries_today": 2,
+ "traded_today": [
+  "MA",
+  "ACN"
+ ],
  "halted": false,
  "label": "delayed free data",
  "bench0": 722.7899780273438,
