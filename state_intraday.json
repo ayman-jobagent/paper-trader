@@ -1,5 +1,5 @@
 {
- "cash": 78465.13151172265,
+ "cash": 58920.38775008782,
  "positions": {
   "MA": {
    "shares": 29,
@@ -11,6 +11,17 @@
    "high": 669.6790197753905,
    "reason": "Opening-range breakout: close 668.92 above the 30-minute high 668.83, above VWAP 667.99, volume 5.3x the day's average, SPY above its VWAP. Stop at the range low 662.04, target 2R, flat by 15:50 ET",
    "cost": 19421.691573486325
+  },
+  "SCHW": {
+   "shares": 205,
+   "entry": 95.33523786163329,
+   "entry_date": "2026-12-22",
+   "entry_ts": 1797954600,
+   "stop": 94.45999908447266,
+   "target": 97.08571541595455,
+   "high": 95.33523786163329,
+   "reason": "Opening-range breakout: close 95.23 above the 30-minute high 95.05, above VWAP 94.79, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 94.46, target 2R, flat by 15:50 ET",
+   "cost": 19544.743761634825
   }
  },
  "trades": [
@@ -727,6 +738,16 @@
    "price": 669.68,
    "fee": 1.0,
    "reason": "Opening-range breakout: close 668.92 above the 30-minute high 668.83, above VWAP 667.99, volume 5.3x the day's average, SPY above its VWAP. Stop at the range low 662.04, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-22",
+   "time": "10:50",
+   "side": "BUY",
+   "sym": "SCHW",
+   "shares": 205,
+   "price": 95.34,
+   "fee": 1.02,
+   "reason": "Opening-range breakout: close 95.23 above the 30-minute high 95.05, above VWAP 94.79, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 94.46, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -772,7 +793,7 @@
   },
   {
    "d": "2026-12-22",
-   "eq": 97833.94
+   "eq": 97785.13
   }
  ],
  "bench": [
@@ -818,19 +839,27 @@
   },
   {
    "d": "2026-12-22",
-   "c": 727.61
+   "c": 727.53
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-22T15:48",
- "pending": [],
- "last_bar": 1797954000,
+ "last_run": "2026-12-22T15:59",
+ "pending": [
+  {
+   "sym": "COP",
+   "stop": 134.02999877929688,
+   "reason": "Opening-range breakout: close 136.71 above the 30-minute high 136.07, above VWAP 135.70, volume 2.8x the day's average, SPY above its VWAP. Stop at the range low 134.03, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1797954600,
  "day": "2026-12-22",
  "day_start_eq": 97886.82308520898,
- "entries_today": 1,
+ "entries_today": 3,
  "traded_today": [
   "MA",
-  "ACN"
+  "ACN",
+  "SCHW",
+  "COP"
  ],
  "halted": false,
  "label": "delayed free data",
