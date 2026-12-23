@@ -907,7 +907,7 @@
   },
   {
    "d": "2026-12-23",
-   "eq": 97605.18
+   "eq": 97647.72
   }
  ],
  "bench": [
@@ -957,20 +957,27 @@
   },
   {
    "d": "2026-12-23",
-   "c": 729.61
+   "c": 730.21
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-23T17:00",
- "pending": [],
- "last_bar": 1798044600,
+ "last_run": "2026-12-23T17:10",
+ "pending": [
+  {
+   "sym": "ABT",
+   "stop": 106.5999984741211,
+   "reason": "Opening-range breakout: close 107.14 above the 30-minute high 107.10, above VWAP 106.86, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 106.60, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1798045200,
  "day": "2026-12-23",
  "day_start_eq": 97504.01259412775,
- "entries_today": 2,
+ "entries_today": 3,
  "traded_today": [
   "KLAC",
   "NFLX",
-  "REGN"
+  "REGN",
+  "ABT"
  ],
  "halted": false,
  "label": "delayed free data",
