@@ -1,5 +1,5 @@
 {
- "cash": 58938.564519863234,
+ "cash": 20488.41480491267,
  "positions": {
   "IBM": {
    "shares": 68,
@@ -22,6 +22,28 @@
    "high": 350.48013488769527,
    "reason": "Opening-range breakout: close 350.20 above the 30-minute high 349.48, above VWAP 348.64, volume 2.4x the day's average, SPY above its VWAP. Stop at the range low 346.00, target 2R, flat by 15:50 ET",
    "cost": 19277.40741882324
+  },
+  "REGN": {
+   "shares": 18,
+   "entry": 1054.4584343261718,
+   "entry_date": "2026-12-24",
+   "entry_ts": 1798125600,
+   "stop": 1045.0,
+   "target": 1073.3753029785153,
+   "high": 1054.4584343261718,
+   "reason": "Opening-range breakout: close 1053.40 above the 30-minute high 1051.61, above VWAP 1049.86, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 1045.00, target 2R, flat by 15:50 ET",
+   "cost": 18981.251817871092
+  },
+  "ABT": {
+   "shares": 181,
+   "entry": 107.55744694519042,
+   "entry_date": "2026-12-24",
+   "entry_ts": 1798125600,
+   "stop": 106.75,
+   "target": 109.17234083557126,
+   "high": 107.55744694519042,
+   "reason": "Opening-range breakout: close 107.46 above the 30-minute high 107.30, above VWAP 107.05, volume 1.5x the day's average, SPY above its VWAP. Stop at the range low 106.75, target 2R, flat by 15:50 ET",
+   "cost": 19468.897897079467
   }
  },
  "trades": [
@@ -990,6 +1012,26 @@
    "price": 350.48,
    "fee": 1.0,
    "reason": "Opening-range breakout: close 350.20 above the 30-minute high 349.48, above VWAP 348.64, volume 2.4x the day's average, SPY above its VWAP. Stop at the range low 346.00, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "10:20",
+   "side": "BUY",
+   "sym": "REGN",
+   "shares": 18,
+   "price": 1054.46,
+   "fee": 1.0,
+   "reason": "Opening-range breakout: close 1053.40 above the 30-minute high 1051.61, above VWAP 1049.86, volume 1.6x the day's average, SPY above its VWAP. Stop at the range low 1045.00, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "10:20",
+   "side": "BUY",
+   "sym": "ABT",
+   "shares": 181,
+   "price": 107.56,
+   "fee": 1.0,
+   "reason": "Opening-range breakout: close 107.46 above the 30-minute high 107.30, above VWAP 107.05, volume 1.5x the day's average, SPY above its VWAP. Stop at the range low 106.75, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -1043,7 +1085,7 @@
   },
   {
    "d": "2026-12-24",
-   "eq": 97604.8
+   "eq": 97534.45
   }
  ],
  "bench": [
@@ -1097,19 +1139,28 @@
   },
   {
    "d": "2026-12-24",
-   "c": 739.86
+   "c": 739.49
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-24T15:21",
- "pending": [],
- "last_bar": 1798125000,
+ "last_run": "2026-12-24T15:31",
+ "pending": [
+  {
+   "sym": "PLD",
+   "stop": 131.85499572753906,
+   "reason": "Opening-range breakout: close 132.56 above the 30-minute high 132.39, above VWAP 132.29, volume 1.9x the day's average, SPY above its VWAP. Stop at the range low 131.85, target 2R, flat by 15:50 ET"
+  }
+ ],
+ "last_bar": 1798125600,
  "day": "2026-12-24",
  "day_start_eq": 97548.28393868648,
- "entries_today": 2,
+ "entries_today": 5,
  "traded_today": [
   "IBM",
-  "UNH"
+  "UNH",
+  "REGN",
+  "ABT",
+  "PLD"
  ],
  "halted": false,
  "label": "delayed free data",
