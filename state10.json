@@ -1,5 +1,5 @@
 {
- "cash": 37054.26235523986,
+ "cash": 43346.36279231261,
  "positions": {
   "BR": {
    "shares": 33,
@@ -21,24 +21,24 @@
    "shares": 80,
    "entry": 79.47940152740478,
    "entry_date": "2026-12-10",
-   "stop": 71.76599807739258,
-   "high": 79.73999786376953,
+   "stop": 71.84249725341797,
+   "high": 79.82499694824219,
    "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +25% (+30% vs SPY). revenue growth +5% (last fiscal year), net margin 10%, P/E 17, P/S 1.8, debt/equity 0.86. Pullback in an uptrend; RSI 40 and price still above 200\u2011day average, indicating strength. Fundamentals are attractive: 5% revenue growth, 10% margin, low P/E 17 and modest P/S 1.8. Earnings on 2027-02-03 could validate the trend."
   },
   "PTC": {
    "shares": 32,
    "entry": 196.3961969451904,
    "entry_date": "2026-12-11",
-   "stop": 177.3,
-   "high": 197.0,
+   "stop": 177.33599395751955,
+   "high": 197.0399932861328,
    "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY). revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46. A breakout near its 55\u2011day high on 1.3x volume fits a momentum play; despite flat revenue, the company boasts a high net margin (38%) and moderate valuation (P/E 21). Upcoming earnings on 2027-02-09 could sustain the rally, while a significant earnings miss would undermine the setup."
   },
   "LYV": {
    "shares": 32,
    "entry": 195.06486511230466,
    "entry_date": "2026-12-14",
-   "stop": 177.4259994506836,
-   "high": 197.13999938964844,
+   "stop": 178.22699890136718,
+   "high": 198.02999877929688,
    "reason": "breakout: closed within 1% of its 55-day high on 1.6x average volume, 3-month return +14% (+22% vs SPY). revenue growth +9% (last fiscal year), net margin 2%, P/E 93, P/S 1.8, debt/equity 3.76. Breakout near 55\u2011day high on 1.6x volume and 14% 3\u2011month outperformance; revenue growth of 9% and modest margins back the price action despite a high P/E. No adverse headlines; earnings on 2027-02-18 will be a catalyst."
   },
   "YUM": {
@@ -57,21 +57,12 @@
    "high": 183.07989501953125,
    "reason": "pullback in an uptrend: RSI 37, above the 200-day average, still near the 50-day, 3-month return +18% (+26% vs SPY). revenue growth +8% (last fiscal year), net margin 27%, P/E 24, P/S 6.4, debt/equity 1.54. Pullback in an uptrend with RSI 37 and price above the 200\u2011day line; 3\u2011mo return +18% and strong fundamentals (8% revenue growth, 27% margin, P/E 24). Dividend\u2011growth narrative supports the trade; a miss on the Feb\u202f16\u202f2027 earnings would invalidate the setup."
   },
-  "ROP": {
-   "shares": 14,
-   "entry": 443.64321221923825,
-   "entry_date": "2026-12-17",
-   "stop": 413.63099670410156,
-   "high": 459.5899963378906,
-   "reason": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +19% (+28% vs SPY). revenue growth +12% (last fiscal year), net margin 19%, P/E 29, P/S 5.6, debt/equity 0.49. ROP is pulling back in a strong uptrend with a low RSI and price well above key averages, matching the technical criteria. It boasts robust revenue growth, high net margins and a solid balance sheet, and there are no adverse headlines. Confirmation would be a bounce off the 50\u2011day average; a disappointing earnings report on 2027\u201101\u201126 or a breach of support would negate the thesis.",
-   "cost": 6212.004971069336
-  },
   "CAH": {
    "shares": 24,
    "entry": 262.08182733154297,
    "entry_date": "2026-12-17",
-   "stop": 251.28899230957032,
-   "high": 279.2099914550781,
+   "stop": 251.45999450683595,
+   "high": 279.3999938964844,
    "reason": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +17% (+25% vs SPY). revenue growth +14% (last fiscal year), net margin 1%, P/E 36, P/S 0.2. CAH fits the pullback\u2011in\u2011uptrend pattern with a low RSI and price above the 200\u2011day average, and its ultra\u2011low P/S suggests valuation upside. Revenue growth is strong and the stock has outperformed the market. No negative news appears; a rally above the 50\u2011day average would support the trade, while a miss on earnings on 2027\u201102\u201104 or a break of support would invalidate it.",
    "cost": 6290.963855957031
   },
@@ -281,6 +272,17 @@
    "price": 245.74,
    "fee": 1.0,
    "reason": "breakout: closed within 1% of its 55-day high on 3.4x average volume, 3-month return +16% (+22% vs SPY). revenue growth +9% (last fiscal year), net margin 9%, P/E 23, P/S 2.1, debt/equity 0.79. The breakout near its 55\u2011day high on strong volume aligns with a solid 9% net margin, 9% revenue growth and a reasonable P/E of 23. Recent news highlights a new Uber Eats partnership and an Olive Garden rebound, supporting the upside. A miss on the upcoming 2026\u201112\u201118 earnings or a downgrade of the partnership would invalidate the trade."
+  },
+  {
+   "date": "2026-12-24",
+   "side": "SELL",
+   "sym": "ROP",
+   "shares": 14,
+   "price": 449.52,
+   "fee": 1.18,
+   "reason": "closed more than 2% under the 50-day average, trend broken",
+   "pl": 80.1,
+   "pl_pct": 0.0132
   }
  ],
  "equity": [
@@ -327,6 +329,10 @@
   {
    "d": "2026-12-23",
    "eq": 99637.99
+  },
+  {
+   "d": "2026-12-24",
+   "eq": 100054.48
   }
  ],
  "bench": [
@@ -373,15 +379,24 @@
   {
    "d": "2026-12-23",
    "c": 734.44
+  },
+  {
+   "d": "2026-12-24",
+   "c": 740.23
   }
  ],
  "start_date": "2026-12-09",
- "last_run": "2026-12-23",
+ "last_run": "2026-12-24",
  "pending": [
   {
-   "side": "SELL",
-   "sym": "ROP",
-   "reason": "closed more than 2% under the 50-day average, trend broken"
+   "side": "BUY",
+   "sym": "ACN",
+   "reason": "pullback in an uptrend: RSI 28, above the 200-day average, still near the 50-day, 3-month return +28% (+32% vs SPY). revenue growth +6% (last fiscal year), net margin 11%, P/E 17, P/S 1.9. The pullback in an uptrend with RSI 28 and strong relative performance fits a swing entry. Accenture shows solid revenue growth (+6%), healthy margins and an attractive P/E (17) compared to peers, and recent news highlights AI initiatives and steady earnings guidance. A breakout above the 50\u2011day moving average would confirm the trade; a sharp earnings miss or downgrade would invalidate it.",
+   "setup": "pullback in an uptrend: RSI 28, above the 200-day average, still near the 50-day, 3-month return +28% (+32% vs SPY)",
+   "fund": "revenue growth +6% (last fiscal year), net margin 11%, P/E 17, P/S 1.9",
+   "thesis": "The pullback in an uptrend with RSI 28 and strong relative performance fits a swing entry. Accenture shows solid revenue growth (+6%), healthy margins and an attractive P/E (17) compared to peers, and recent news highlights AI initiatives and steady earnings guidance. A breakout above the 50\u2011day moving average would confirm the trade; a sharp earnings miss or downgrade would invalidate it.",
+   "px": 225.75999450683594,
+   "queued": "2026-12-24"
   }
  ],
  "bench0": 724.75

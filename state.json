@@ -1,5 +1,5 @@
 {
- "cash": 21860.820686103856,
+ "cash": 29501.441216835057,
  "positions": {
   "NDAQ": {
    "shares": 68,
@@ -38,7 +38,7 @@
    "entry": 79.47940152740478,
    "entry_date": "2026-12-10",
    "stop": 73.1210494052124,
-   "high": 79.73999786376953,
+   "high": 79.82499694824219,
    "reason": "pullback in an uptrend: RSI 40, above the 200-day average, still near the 50-day, 3-month return +25% (+30% vs SPY). revenue growth +5% (last fiscal year), net margin 10%, P/E 17, P/S 1.8, debt/equity 0.86. Pullback in an uptrend with RSI around 40 and price still above the 200\u2011day average matches its steady 25% 3\u2011month gain and attractive valuation (P/E\u202f17, P/S\u202f1.8). Revenue growth (+5%) and decent margins back the setup; a downgrade or a earnings surprise on Feb\u202f3\u202f2027 could turn it negative."
   },
   "PTC": {
@@ -46,7 +46,7 @@
    "entry": 196.3961969451904,
    "entry_date": "2026-12-11",
    "stop": 180.68450118957517,
-   "high": 197.0,
+   "high": 197.0399932861328,
    "reason": "breakout: closed within 1% of its 55-day high on 1.3x average volume, 3-month return +50% (+58% vs SPY). revenue growth -0% (last fiscal year), net margin 38%, P/E 21, P/S 7.8, debt/equity 0.46. The stock broke out near its 55\u2011day high on strong volume, confirming bullish momentum. Fundamentals show solid profitability (38% net margin) and a reasonable P/E of 21 despite flat revenue, and the pending Schneider Electric merger could add upside. A miss on the Feb\u202f9 earnings or a merger collapse would invalidate the trade."
   },
   "YUM": {
@@ -65,15 +65,6 @@
    "high": 152.0,
    "reason": "pullback in an uptrend: RSI 34, above the 200-day average, still near the 50-day, 3-month return +27% (+35% vs SPY). revenue growth +10% (last fiscal year), net margin 7%, P/E 21, P/S 1.4, debt/equity 0.70. The stock is in a pullback within a clear uptrend, RSI 34 suggests room to rise and it sits above the 200\u2011day average. Fundamentals show solid 10% revenue growth, reasonable 7% margin and a modest P/E 21, while the 3\u2011month outperformance (+27% vs SPY) supports momentum. Upcoming earnings on 2027\u201103\u201115 could confirm the trend; a miss or guidance cut would invalidate the trade.",
    "cost": 7652.235816345214
-  },
-  "ROP": {
-   "shares": 17,
-   "entry": 443.64321221923825,
-   "entry_date": "2026-12-17",
-   "stop": 413.63099670410156,
-   "high": 459.5899963378906,
-   "reason": "pullback in an uptrend: RSI 22, above the 200-day average, still near the 50-day, 3-month return +19% (+28% vs SPY). revenue growth +12% (last fiscal year), net margin 19%, P/E 29, P/S 5.6, debt/equity 0.49. ROP displays a similar pullback\u2011in\u2011uptrend pattern, RSI 22 and a robust 3\u2011month gain (+19%). Fundamentals are strong: double\u2011digit revenue growth (+12%), high net margin (19%) and reasonable leverage (DE 0.49). Headlines are benign, and no adverse events are noted; a failure to hold the 50\u2011day trend line would prove the setup wrong.",
-   "cost": 7542.93460772705
   },
   "DRI": {
    "shares": 31,
@@ -352,6 +343,17 @@
    "price": 245.74,
    "fee": 1.0,
    "reason": "breakout: closed within 1% of its 55-day high on 3.4x average volume, 3-month return +16% (+22% vs SPY). revenue growth +9% (last fiscal year), net margin 9%, P/E 23, P/S 2.1, debt/equity 0.79. The stock broke out near its 55\u2011day high on strong volume and is up 16% YTD, aligning with the technical trigger. Fundamentals are solid with 9% revenue growth, a healthy 9% margin and reasonable valuation (P/E 23, P/S 2.1). The Uber Eats partnership and Olive Garden rebound reinforce upside; a miss on the upcoming 2026\u201112\u201118 earnings would invalidate the trade."
+  },
+  {
+   "date": "2026-12-24",
+   "side": "SELL",
+   "sym": "ROP",
+   "shares": 17,
+   "price": 449.52,
+   "fee": 1.22,
+   "reason": "closed more than 2% under the 50-day average, trend broken",
+   "pl": 97.69,
+   "pl_pct": 0.0132
   }
  ],
  "equity": [
@@ -406,6 +408,10 @@
   {
    "d": "2026-12-23",
    "eq": 98679.97
+  },
+  {
+   "d": "2026-12-24",
+   "eq": 99093.86
   }
  ],
  "bench": [
@@ -460,15 +466,24 @@
   {
    "d": "2026-12-23",
    "c": 734.44
+  },
+  {
+   "d": "2026-12-24",
+   "c": 740.23
   }
  ],
  "start_date": "2026-12-07",
- "last_run": "2026-12-23",
+ "last_run": "2026-12-24",
  "pending": [
   {
-   "side": "SELL",
+   "side": "BUY",
    "sym": "ROP",
-   "reason": "closed more than 2% under the 50-day average, trend broken"
+   "reason": "pullback in an uptrend: RSI 23, above the 200-day average, still near the 50-day, 3-month return +26% (+30% vs SPY). revenue growth +12% (last fiscal year), net margin 19%, P/E 29, P/S 5.7, debt/equity 0.49. The stock is in a pullback within a strong uptrend (RSI 23, price above 200\u2011day MA) and has outperformed the market (+26% 3\u2011mo). Fundamentals are solid with 12% revenue growth, 19% net margin and reasonable leverage. News is neutral aside from dividend raise, supporting the bullish case. A missed earnings beat or a downgrade would invalidate the setup.",
+   "setup": "pullback in an uptrend: RSI 23, above the 200-day average, still near the 50-day, 3-month return +26% (+30% vs SPY)",
+   "fund": "revenue growth +12% (last fiscal year), net margin 19%, P/E 29, P/S 5.7, debt/equity 0.49",
+   "thesis": "The stock is in a pullback within a strong uptrend (RSI 23, price above 200\u2011day MA) and has outperformed the market (+26% 3\u2011mo). Fundamentals are solid with 12% revenue growth, 19% net margin and reasonable leverage. News is neutral aside from dividend raise, supporting the bullish case. A missed earnings beat or a downgrade would invalidate the setup.",
+   "px": 452.1300048828125,
+   "queued": "2026-12-24"
   }
  ],
  "bench0": 721.1900024414062
