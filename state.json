@@ -80,7 +80,7 @@
    "entry": 452.8023561096191,
    "entry_date": "2026-12-28",
    "stop": 416.57816762084957,
-   "high": 459.3399963378906,
+   "high": 460.0,
    "reason": "pullback in an uptrend: RSI 23, above the 200-day average, still near the 50-day, 3-month return +26% (+30% vs SPY). revenue growth +12% (last fiscal year), net margin 19%, P/E 29, P/S 5.7, debt/equity 0.49. The stock is in a pullback within a strong uptrend (RSI 23, price above 200\u2011day MA) and has outperformed the market (+26% 3\u2011mo). Fundamentals are solid with 12% revenue growth, 19% net margin and reasonable leverage. News is neutral aside from dividend raise, supporting the bullish case. A missed earnings beat or a downgrade would invalidate the setup.",
    "cost": 7698.640053863524
   }
@@ -438,6 +438,10 @@
   {
    "d": "2026-12-29",
    "eq": 99497.24
+  },
+  {
+   "d": "2026-12-30",
+   "eq": 99126.48
   }
  ],
  "bench": [
@@ -504,10 +508,14 @@
   {
    "d": "2026-12-29",
    "c": 736.27
+  },
+  {
+   "d": "2026-12-30",
+   "c": 729.61
   }
  ],
  "start_date": "2026-12-07",
- "last_run": "2026-12-29",
+ "last_run": "2026-12-30",
  "pending": [],
  "bench0": 721.1900024414062
 }
