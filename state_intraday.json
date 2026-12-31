@@ -1,5 +1,5 @@
 {
- "cash": 77725.13329970941,
+ "cash": 58337.67773011408,
  "positions": {
   "CB": {
    "shares": 53,
@@ -11,6 +11,17 @@
    "high": 364.57420144653315,
    "reason": "Opening-range breakout: close 364.39 above the 30-minute high 364.16, above VWAP 363.84, volume 1.5x the day's average, SPY above its VWAP. Stop at the range low 363.00, target 2R, flat by 15:50 ET",
    "cost": 19323.432676666256
+  },
+  "BSX": {
+   "shares": 426,
+   "entry": 45.50545908355712,
+   "entry_date": "2026-12-31",
+   "entry_ts": 1798744200,
+   "stop": 45.0,
+   "target": 46.51637725067136,
+   "high": 45.50545908355712,
+   "reason": "Opening-range breakout: close 45.47 above the 30-minute high 45.30, above VWAP 45.24, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 45.00, target 2R, flat by 15:50 ET",
+   "cost": 19387.455569595335
   }
  },
  "trades": [
@@ -1277,6 +1288,16 @@
    "price": 364.57,
    "fee": 1.0,
    "reason": "Opening-range breakout: close 364.39 above the 30-minute high 364.16, above VWAP 363.84, volume 1.5x the day's average, SPY above its VWAP. Stop at the range low 363.00, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "14:10",
+   "side": "BUY",
+   "sym": "BSX",
+   "shares": 426,
+   "price": 45.51,
+   "fee": 2.13,
+   "reason": "Opening-range breakout: close 45.47 above the 30-minute high 45.30, above VWAP 45.24, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 45.00, target 2R, flat by 15:50 ET"
   }
  ],
  "equity": [
@@ -1346,7 +1367,7 @@
   },
   {
    "d": "2026-12-31",
-   "eq": 97011.83
+   "eq": 97003.38
   }
  ],
  "bench": [
@@ -1416,19 +1437,13 @@
   },
   {
    "d": "2026-12-31",
-   "c": 721.45
+   "c": 721.31
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-31T19:16",
- "pending": [
-  {
-   "sym": "BSX",
-   "stop": 45.0,
-   "reason": "Opening-range breakout: close 45.47 above the 30-minute high 45.30, above VWAP 45.24, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 45.00, target 2R, flat by 15:50 ET"
-  }
- ],
- "last_bar": 1798743900,
+ "last_run": "2026-12-31T19:26",
+ "pending": [],
+ "last_bar": 1798744500,
  "day": "2026-12-31",
  "day_start_eq": 97048.56597637567,
  "entries_today": 2,
