@@ -1,51 +1,6 @@
 {
- "cash": 19635.964138307674,
- "positions": {
-  "CB": {
-   "shares": 53,
-   "entry": 364.57420144653315,
-   "entry_date": "2026-12-31",
-   "entry_ts": 1798730100,
-   "stop": 363.0036926269531,
-   "target": 367.7152190856932,
-   "high": 364.57420144653315,
-   "reason": "Opening-range breakout: close 364.39 above the 30-minute high 364.16, above VWAP 363.84, volume 1.5x the day's average, SPY above its VWAP. Stop at the range low 363.00, target 2R, flat by 15:50 ET",
-   "cost": 19323.432676666256
-  },
-  "BSX": {
-   "shares": 426,
-   "entry": 45.50545908355712,
-   "entry_date": "2026-12-31",
-   "entry_ts": 1798744200,
-   "stop": 45.0,
-   "target": 46.51637725067136,
-   "high": 45.50545908355712,
-   "reason": "Opening-range breakout: close 45.47 above the 30-minute high 45.30, above VWAP 45.24, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 45.00, target 2R, flat by 15:50 ET",
-   "cost": 19387.455569595335
-  },
-  "T": {
-   "shares": 801,
-   "entry": 24.209085184097287,
-   "entry_date": "2026-12-31",
-   "entry_ts": 1798747800,
-   "stop": 24.049999237060547,
-   "target": 24.527257078170766,
-   "high": 24.209085184097287,
-   "reason": "Opening-range breakout: close 24.18 above the 30-minute high 24.17, above VWAP 24.11, volume 2.1x the day's average, SPY above its VWAP. Stop at the range low 24.05, target 2R, flat by 15:50 ET",
-   "cost": 19395.477232461926
-  },
-  "MCD": {
-   "shares": 67,
-   "entry": 288.1378561096191,
-   "entry_date": "2026-12-31",
-   "entry_ts": 1798749000,
-   "stop": 286.3999938964844,
-   "target": 291.6135805358886,
-   "high": 288.1378561096191,
-   "reason": "Opening-range breakout: close 287.90 above the 30-minute high 287.83, above VWAP 287.02, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 286.40, target 2R, flat by 15:50 ET",
-   "cost": 19306.236359344482
-  }
- },
+ "cash": 97051.29584216318,
+ "positions": {},
  "trades": [
   {
    "date": "2026-12-08",
@@ -1340,6 +1295,54 @@
    "price": 288.14,
    "fee": 1.0,
    "reason": "Opening-range breakout: close 287.90 above the 30-minute high 287.83, above VWAP 287.02, volume 1.7x the day's average, SPY above its VWAP. Stop at the range low 286.40, target 2R, flat by 15:50 ET"
+  },
+  {
+   "date": "2026-12-31",
+   "time": "15:50",
+   "side": "SELL",
+   "sym": "CB",
+   "shares": 53,
+   "price": 363.33,
+   "fee": 1.54,
+   "reason": "Flat before the close (no overnight risk in this book)",
+   "pl": -68.68,
+   "pl_pct": -0.0034
+  },
+  {
+   "date": "2026-12-31",
+   "time": "15:50",
+   "side": "SELL",
+   "sym": "BSX",
+   "shares": 426,
+   "price": 45.71,
+   "fee": 2.74,
+   "reason": "Flat before the close (no overnight risk in this book)",
+   "pl": 84.07,
+   "pl_pct": 0.0046
+  },
+  {
+   "date": "2026-12-31",
+   "time": "15:50",
+   "side": "SELL",
+   "sym": "T",
+   "shares": 801,
+   "price": 24.22,
+   "fee": 4.68,
+   "reason": "Flat before the close (no overnight risk in this book)",
+   "pl": -3.33,
+   "pl_pct": 0.0003
+  },
+  {
+   "date": "2026-12-31",
+   "time": "15:50",
+   "side": "SELL",
+   "sym": "MCD",
+   "shares": 67,
+   "price": 288.04,
+   "fee": 1.55,
+   "reason": "Flat before the close (no overnight risk in this book)",
+   "pl": -9.33,
+   "pl_pct": -0.0004
   }
  ],
  "equity": [
@@ -1409,7 +1412,7 @@
   },
   {
    "d": "2026-12-31",
-   "eq": 97092.8
+   "eq": 97051.3
   }
  ],
  "bench": [
@@ -1479,13 +1482,13 @@
   },
   {
    "d": "2026-12-31",
-   "c": 722.71
+   "c": 722.91
   }
  ],
  "start_date": "2026-12-08",
- "last_run": "2026-12-31T20:50",
+ "last_run": "2026-12-31T21:00",
  "pending": [],
- "last_bar": 1798749600,
+ "last_bar": 1798750200,
  "day": "2026-12-31",
  "day_start_eq": 97048.56597637567,
  "entries_today": 4,
